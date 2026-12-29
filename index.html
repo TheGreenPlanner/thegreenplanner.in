@@ -1,0 +1,703 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Green Planner | Ecodesign Thinktank</title>
+  <meta name="description" content="The Green Planner — Ecodesign Thinktank. Architecture, ecological planning, natural materials, structural bamboo, and regenerative development.">
+  <link rel="canonical" href="https://thegreenplanner.in/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Green Planner">
+  <meta property="og:title" content="The Green Planner | Ecodesign Thinktank">
+  <meta property="og:description" content="Architecture, ecological planning, natural materials, and sustainable development. Design for a living world.">
+  <meta property="og:url" content="https://thegreenplanner.in/">
+  <meta property="og:image" content="https://thegreenplanner.in/assets/images/green_hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173a2d'/%3E%3Cpath d='M23 9C15 9 10 14 9 23c9-1 14-6 14-14Z' fill='%23bdc9ae'/%3E%3Cpath d='M9 23c4-5 8-8 14-14' stroke='%23173a2d' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage': '#A5B49B',
+        'earth': '#B47B53',
+        'earth-light': '#E4E6D8',
+        'moss': '#315642',
+        'light-primary': '#19382B',
+        'light-on-primary': '#F4F2E9',
+        'light-primary-container': '#315642',
+        'light-on-primary-container': '#F4F2E9',
+        'light-secondary': '#315642',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E2D4',
+        'light-on-secondary-container': '#19382B',
+        'light-tertiary': '#84532E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F3E5D8',
+        'light-on-tertiary-container': '#4D2605',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F2E9',
+        'light-on-background': '#1D2C23',
+        'light-surface': '#F4F2E9',
+        'light-surface-dim': '#E4E6D8',
+        'light-surface-bright': '#FAF9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE1',
+        'light-surface-container': '#E8E6DA',
+        'light-surface-container-high': '#E1DFD2',
+        'light-surface-container-highest': '#D8D6C8',
+        'light-on-surface': '#1D2C23',
+        'light-surface-variant': '#E4E6D8',
+        'light-on-surface-variant': '#4E5950',
+        'light-outline': '#727C70',
+        'light-outline-variant': '#C9CEC2',
+        'light-inverse-surface': '#19382B',
+        'light-inverse-on-surface': '#F4F2E9',
+        'light-inverse-primary': '#A5B49B',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '84px', letterSpacing: '-2.2px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '64px', letterSpacing: '-1.6px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-sm': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.7, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background: rgba(25, 56, 43, 0.55); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between gap-6">
+      <a href="#home" class="flex items-center gap-3 shrink-0 group">
+        <span class="w-9 h-9 rounded-full border border-light-primary flex items-center justify-center text-light-primary group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+        </span>
+        <span class="flex flex-col">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm tracking-widest uppercase text-light-on-surface">The Green Planner</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-widest uppercase text-light-on-surface-variant">Ecodesign Thinktank</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6" aria-label="Primary">
+        <a href="#projects" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">Work</a>
+        <a href="#plan" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">Plan</a>
+        <a href="#build" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">Build</a>
+        <a href="workspace/#materials" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">Materials</a>
+        <a href="#people" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">Ideas</a>
+        <a href="#people" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">People</a>
+        <a href="#plan" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">About</a>
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">Start</a>
+        <a href="workspace/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Workspace</span>
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+        </a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 border border-light-outline-variant text-light-on-surface">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <div id="mobile-nav" hidden class="md:hidden border-t border-light-outline-variant bg-light-surface px-6 py-5 flex flex-col gap-4">
+      <a href="#projects" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Work</a>
+      <a href="#plan" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Plan</a>
+      <a href="#build" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Build</a>
+      <a href="#people" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Ideas</a>
+      <a href="#people" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">People</a>
+      <a href="#plan" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">About</a>
+      <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Start</a>
+      <a href="workspace/" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-primary">Enter Green Workspace ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 — GREEN: Cinematic Hero -->
+    <section id="home" class="relative bg-light-primary text-light-on-primary min-h-[88vh] flex flex-col justify-between overflow-hidden">
+      <img src="assets/images/green_hero.jpg" alt="Sweeping bamboo architectural pavilion overlooking a misty valley" class="absolute inset-0 w-full h-full object-cover opacity-55">
+      <div class="absolute inset-0 bg-gradient-to-br from-light-primary/95 via-light-primary/70 to-light-primary/35 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10 pt-20 pb-12 flex flex-col gap-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-sage tracking-widest">
+            Architecture / Ecology / Development
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-primary/75">
+            Atma-Van · Bamboo Canopy · 15.6° N
+          </span>
+        </div>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-light-on-primary max-w-4xl text-balance">
+          Design for <em class="italic text-sage">a living world.</em>
+        </h1>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary/90 max-w-xl text-pretty">
+          Architecture, ecological planning, natural materials, and sustainable development. We design places, structures, and systems that bring architecture closer to nature.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-light-surface text-light-primary border border-light-surface hover:bg-sage hover:border-sage hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Explore our work</span>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none border border-light-on-primary/60 text-light-on-primary hover:bg-light-on-primary hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start a Green Project</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10 py-6 border-t border-light-on-primary/20 flex flex-wrap items-center justify-between gap-4">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-primary/80">Nature is the interface. Architecture is the evidence.</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-sage">India · Working Everywhere</span>
+      </div>
+    </section>
+
+    <!-- 02 — PROJECTS / WORK: Editorial Portfolio -->
+    <section id="projects" class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="flex flex-col gap-3">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Selected work / 001—006</span>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Made with the living world.
+          </h2>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-sm text-pretty">
+          Visual case studies exploring land intelligence, structural bamboo, natural earth systems, and regenerative development. Select any project to read its 6-stage story.
+        </p>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-12" role="group" aria-label="Filter projects by discipline">
+        <button type="button" data-filter="all" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-chip inline-flex items-center px-4 py-2 rounded-full border border-light-primary bg-light-primary text-light-on-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">All Work</span>
+        </button>
+        <button type="button" data-filter="architecture" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Architecture</span>
+        </button>
+        <button type="button" data-filter="bamboo" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Bamboo</span>
+        </button>
+        <button type="button" data-filter="land" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Land &amp; Ecology</span>
+        </button>
+        <button type="button" data-filter="research" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Research</span>
+        </button>
+      </div>
+
+      <!-- Asymmetric Portfolio Grid -->
+      <div id="project-grid" class="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-12"></div>
+    </section>
+
+    <!-- 03 — PLAN: Ecological Design Philosophy -->
+    <section id="plan" class="bg-light-primary text-light-on-primary py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <div class="lg:col-span-7 flex flex-col gap-8">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-sage">The Green Philosophy / 001</span>
+          <h2 data-design-text-token="display-xl" class="font-display text-display-lg-mobile md:text-display-xl text-light-on-primary text-balance">
+            Understand the land.<br>
+            Imagine the future.<br>
+            <em class="italic text-sage">Build with nature.</em>
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary/85 max-w-xl text-pretty">
+            Every project begins with a relationship between people, place, climate, and material. The platform proves the method through its portfolio; the portfolio invites people into the platform.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-light-on-primary/20">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-sage">01 / See</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">Architecture &amp; Nature</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-sage">02 / Understand</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">Design &amp; Ecology</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-sage">03 / Explore</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">Projects &amp; Materials</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-sage">04 / Participate</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/85">People &amp; Network</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="overflow-hidden aspect-[4/3] border border-light-on-primary/20">
+            <img src="assets/images/kudremukh_forest.jpg" alt="Western Ghats forest watershed and ecological corridor" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-sage">Land Intelligence</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/75">Watershed, canopy &amp; microclimate first</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — BUILD: Editorial Capabilities -->
+    <section id="build" class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div class="flex flex-col gap-3">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Capabilities / 002</span>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">
+            From idea to reality.
+          </h2>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-sm text-pretty">
+          Design intelligence translated into drawings, material systems, construction, and measurable environmental performance.
+        </p>
+      </div>
+
+      <div class="flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant">
+        <article class="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-tertiary">01 / Plan</span>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Land &amp; Ecology</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Site intelligence, climate analysis, landscape planning, ecological design, masterplanning, and regenerative development strategy.
+            </p>
+          </div>
+          <div class="lg:col-span-5 overflow-hidden aspect-[16/9] bg-light-surface-container">
+            <img src="assets/images/panchvati_farms.jpg" alt="Regenerative land masterplan and food forest" class="w-full h-full object-cover">
+          </div>
+        </article>
+
+        <article class="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-tertiary">02 / Design</span>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Architecture &amp; Engineering</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Architectural concepts, structural bamboo geometry, technical drawings, natural material intelligence, and BIM coordination.
+            </p>
+          </div>
+          <div class="lg:col-span-5 overflow-hidden aspect-[16/9] bg-light-surface-container">
+            <img src="assets/images/earth_life.jpg" alt="Natural materials and architectural drawings" class="w-full h-full object-cover">
+          </div>
+        </article>
+
+        <article class="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-tertiary">03 / Build</span>
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Execution &amp; Development</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Drawings-to-site execution, construction management, bamboo joinery, fabrication, site coordination, and carbon-verified delivery.
+            </p>
+          </div>
+          <div class="lg:col-span-5 overflow-hidden aspect-[16/9] bg-light-surface-container">
+            <img src="assets/images/bamboo_craft.jpg" alt="Master craftsperson and architect inspecting bamboo joinery" class="w-full h-full object-cover">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 — PEOPLE / CREATIVE UNIVERSE -->
+    <section id="people" class="bg-light-surface-container-low border-y border-light-outline-variant py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">People / Network / Learning</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface">
+              A greener world is built together.
+            </h2>
+          </div>
+          <a href="workspace/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change self-start lg:self-auto shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Join the Green Network</span>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Education</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">BioArchitects</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nature, materials, ecology, and architecture taught through stories and living systems.</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Learning Hub</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Thinktank</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Green Ideas</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sketches, structural experiments, material studies, and ecological research.</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Design Journal</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Execution</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Green Making</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">From drawing to site: bamboo joinery, earth craft, fabrication, and construction.</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Field Craft</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-secondary">Ecology</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Green Earth</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Land restoration, water stewardship, microclimate, and regenerative development.</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">Land Intelligence</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — START SOMETHING GREEN -->
+    <section id="contact" class="bg-earth-light py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-6">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Start Something Green / 003</span>
+        <h2 data-design-text-token="display-xl" class="font-display text-display-lg-mobile md:text-display-xl text-light-on-surface">
+          What shall we create?
+        </h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-lg">
+          Bring us your land, your idea, your project, or your vision.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="mailto:theplanner.green@gmail.com" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start a Project</span>
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+          </a>
+          <a href="workspace/" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Enter Green Workspace</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-primary text-light-on-primary py-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6">
+      <div class="flex flex-col gap-1">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm uppercase tracking-widest">The Green Planner</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-sage">Ecodesign Thinktank</span>
+      </div>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Architecture / Ecology / Development</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">© The Green Planner</span>
+    </div>
+  </footer>
+
+  <!-- Project Story Modal (GW-PORT-002) -->
+  <dialog id="project-story-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="story-title" class="bg-light-surface text-light-on-surface border border-light-outline-variant p-0 max-w-3xl w-[94vw] max-h-[90vh] overflow-y-auto">
+    <div class="sticky top-0 z-10 bg-light-surface border-b border-light-outline-variant px-6 py-4 flex items-start justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="story-code" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-tertiary"></span>
+          <span id="story-status" data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-2 py-0.5 bg-light-secondary-container text-light-on-secondary-container rounded-full"></span>
+        </div>
+        <h2 id="story-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface"></h2>
+        <p id="story-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>
+      </div>
+      <button id="close-story-btn" type="button" aria-label="Close project story" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="p-6 flex flex-col gap-6">
+      <img id="story-image" src alt class="w-full h-72 object-cover bg-light-surface-container">
+      <p id="story-lead" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty"></p>
+
+      <div id="story-chapters" class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-light-outline-variant"></div>
+    </div>
+
+    <div class="sticky bottom-0 bg-light-surface border-t border-light-outline-variant px-6 py-4 flex items-center justify-between gap-4">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">GW-PORT-002 · Project Story Template</span>
+      <a href="workspace/" class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Open in Green Workspace</span>
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+      </a>
+    </div>
+  </dialog>
+
+  <script>
+    const projects = [
+      {
+        id: "GW-PORT-001",
+        title: "Vedic Farm",
+        location: "NCR · Ecological Site",
+        category: "land",
+        type: "Land & Ecology · Retreat",
+        status: "Concept & Planning",
+        story: "Regenerative farmstead and organic thatched garden pavilions anchored in native biodiversity.",
+        image: "assets/images/vedic_farm.jpg",
+        chapters: [
+          { code: "01 — SITE", text: "Agricultural parcel planned around existing tree lines, seasonal water retention, and solar orientation." },
+          { code: "02 — IDEA", text: "Low-rise organic thatched pavilions nestled within productive food-forest gardens." },
+          { code: "03 — MATERIAL", text: "Treated bamboo frame, breathable natural thatch, and locally dressed stone plinths." },
+          { code: "04 — DESIGN", text: "Deep overhanging eaves and open-air decks tuned for passive shade and natural cross-ventilation." },
+          { code: "05 — BUILD", text: "Phased ecological site preparation, soil regeneration, and craft-led timber-bamboo assembly." },
+          { code: "06 — IMPACT", text: "Designed to prioritise rainwater percolation, native planting, and low-embodied-carbon shelter." }
+        ]
+      },
+      {
+        id: "GW-PORT-002",
+        title: "Rashtrapati Udhyan",
+        location: "Dehradun · Park 2 Wellness Sanctuary",
+        category: "architecture",
+        type: "Bamboo Architecture · Yogashala",
+        status: "Design Proposal",
+        story: "Four bamboo structures—Yoga Pavilion, Viewing Deck, Machan, and Gazebo—alongside the Three-Bubble Yogashala study.",
+        image: "assets/images/rashtrapati_udhyan.jpg",
+        chapters: [
+          { code: "01 — SITE", text: "Garden sanctuary setting accommodating 30 + 1 yoga mats on an elevated, shaded timber deck." },
+          { code: "02 — IDEA", text: "Three-bubble sculptural bamboo canopy creating an open, column-free wellness hall." },
+          { code: "03 — MATERIAL", text: "Pure structural bamboo (ISO 22156:2021) paired with thatch, bamboo shingle, or cool-roof options." },
+          { code: "04 — DESIGN", text: "Evaluated across three roof forms (Thatch Dune, Winged Clerestory, and Sleek Vault) for wind and seismic zones." },
+          { code: "05 — BUILD", text: "Prefabricated curved bamboo trusses and stone-clad pedestal bases for clean site assembly." },
+          { code: "06 — IMPACT", text: "Natural daylighting, open perimeter ventilation, and comparative cost-carbon roof studies." }
+        ]
+      },
+      {
+        id: "GW-PORT-003",
+        title: "Camel Shelter Pavilion",
+        location: "Dharampur, Gujarat",
+        category: "bamboo",
+        type: "Natural Structures · Bamboo",
+        status: "Work in Progress",
+        story: "Structural gridshell geometry and natural materials in an arid landscape.",
+        image: "assets/images/camel_shelter.jpg",
+        chapters: [
+          { code: "01 — SITE", text: "Semi-arid pastureland in Dharampur with high diurnal temperature swings." },
+          { code: "02 — IDEA", text: "Long-span catenary vault providing deep shade and uninterrupted herd shelter." },
+          { code: "03 — MATERIAL", text: "Dendrocalamus strictus bamboo culms, steel dowel pins, and breathable thatch." },
+          { code: "04 — DESIGN", text: "Parametric gridshell lattice calibrated for wind uplift and rapid assembly." },
+          { code: "05 — BUILD", text: "Pre-bent bamboo arches pinned on site using simple hand jigs." },
+          { code: "06 — IMPACT", text: "Targeted 1,500 sq.ft shaded span designed to avoid conventional structural steel beams." }
+        ]
+      },
+      {
+        id: "GW-PORT-004",
+        title: "Panchvati Eco Farms",
+        location: "Faridabad, Haryana",
+        category: "land",
+        type: "Ecological Development",
+        status: "Work in Progress",
+        story: "Ecology, community, and regenerative living anchored by food forests.",
+        image: "assets/images/panchvati_farms.jpg",
+        chapters: [
+          { code: "01 — SITE", text: "Degraded agricultural parcel bordering the Aravalli foothills." },
+          { code: "02 — IDEA", text: "Swale-and-bund water harvesting paired with clustered earth homesteads." },
+          { code: "03 — MATERIAL", text: "Compressed stabilized earth blocks (CSEB) pressed from site-excavated soil." },
+          { code: "04 — DESIGN", text: "Passive solar courtyard homes with deep verandas and ventilated clay roofs." },
+          { code: "05 — BUILD", text: "Phased soil pressing and community-led native tree planting." },
+          { code: "06 — IMPACT", text: "Ongoing groundwater recharge and multi-strata permaculture restoration." }
+        ]
+      },
+      {
+        id: "GW-PORT-005",
+        title: "Green Learning Space",
+        location: "Manav Rachna",
+        category: "bamboo",
+        type: "Education · Bamboo",
+        status: "Exploratory Concept",
+        story: "Nature as an open-air learning environment for students and builders.",
+        image: "assets/images/green_learning.jpg",
+        chapters: [
+          { code: "01 — SITE", text: "Shaded campus grove envisioned as an outdoor studio and workshop." },
+          { code: "02 — IDEA", text: "Wall-less pavilion dissolving the boundary between classroom and forest." },
+          { code: "03 — MATERIAL", text: "Laminated bamboo columns, salvaged timber benches, and woven reed screens." },
+          { code: "04 — DESIGN", text: "Clear-span hyperbolic roof letting diffused north light wash the studio floor." },
+          { code: "05 — BUILD", text: "Conceived as a live hands-on BioArchitects student build." },
+          { code: "06 — IMPACT", text: "Planned for 60+ learners per session with passive natural cooling." }
+        ]
+      },
+      {
+        id: "GW-PORT-006",
+        title: "Earth & Life Research",
+        location: "Green Thinktank",
+        category: "research",
+        type: "Natural Building Systems · Research",
+        status: "Ongoing Research",
+        story: "Materials, microclimate, and natural construction systems built to endure.",
+        image: "assets/images/earth_life.jpg",
+        chapters: [
+          { code: "01 — SITE", text: "Cross-climatic material testing across humid coastal and dry northern zones." },
+          { code: "02 — IDEA", text: "Codifying straw-clay, lime, and bamboo assemblies into repeatable details." },
+          { code: "03 — MATERIAL", text: "Rammed earth, rice-straw bales, hydraulic lime, and bio-resins." },
+          { code: "04 — DESIGN", text: "Modular wall and roof section library with thermal lag documentation." },
+          { code: "05 — BUILD", text: "1:1 material mockups evaluated for monsoon durability and assembly." },
+          { code: "06 — IMPACT", text: "Open material intelligence feeding directly into Green OS carbon accounting." }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("project-grid");
+    const dialog = document.getElementById("project-story-dialog");
+
+    function renderProjects(filter = "all") {
+      const filtered = projects.filter(p => filter === "all" || p.category === filter);
+      grid.innerHTML = filtered.map((p, idx) => {
+        const spanClass = (idx % 3 === 1) ? "md:col-span-8 md:col-start-3" : "md:col-span-6";
+        return `
+          <article class="${spanClass} group cursor-pointer flex flex-col" data-project-id="${p.id}" tabindex="0" role="button" aria-label="Open case study for ${p.title}">
+            <div class="overflow-hidden bg-light-surface-container aspect-[4/3]">
+              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+            </div>
+            <div class="py-5 border-b border-light-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">${p.type}</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">${p.location}</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface group-hover:text-light-tertiary transition-colors duration-state-change">${p.title}</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${p.story}</p>
+              <div class="pt-1 flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">${p.id} · ${p.href ? "View Portfolio ↗" : "Read Story ↗"}</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">${p.status}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-project-id]").forEach(card => {
+        const proj = projects.find(item => item.id === card.dataset.projectId);
+        const open = () => {
+          if (proj && proj.href) {
+            window.location.href = proj.href;
+          } else {
+            openProjectStory(card.dataset.projectId);
+          }
+        };
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    function openProjectStory(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("story-code").textContent = p.id;
+      document.getElementById("story-status").textContent = p.status;
+      document.getElementById("story-title").textContent = p.title;
+      document.getElementById("story-meta").textContent = `${p.type} · ${p.location}`;
+      const img = document.getElementById("story-image");
+      img.src = p.image;
+      img.alt = p.title;
+      document.getElementById("story-lead").textContent = p.story;
+      document.getElementById("story-chapters").innerHTML = p.chapters.map(ch => `
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-tertiary">${ch.code}</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${ch.text}</p>
+        </div>
+      `).join("");
+      dialog.showModal();
+    }
+
+    document.getElementById("close-story-btn").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    document.querySelectorAll(".filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach(b => {
+          b.setAttribute("aria-pressed", "false");
+          b.classList.remove("bg-light-primary", "text-light-on-primary", "border-light-primary");
+          b.classList.add("bg-transparent", "text-light-on-surface", "border-light-outline-variant");
+        });
+        btn.setAttribute("aria-pressed", "true");
+        btn.classList.remove("bg-transparent", "text-light-on-surface", "border-light-outline-variant");
+        btn.classList.add("bg-light-primary", "text-light-on-primary", "border-light-primary");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileNav = document.getElementById("mobile-nav");
+    mobileBtn.addEventListener("click", () => {
+      mobileNav.hidden = !mobileNav.hidden;
+    });
+    mobileNav.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => { mobileNav.hidden = true; });
+    });
+
+    renderProjects();
+  </script>
+
+
+</body></html>
