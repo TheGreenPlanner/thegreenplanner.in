@@ -183,6 +183,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <a href="cms/" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Media CMS</a>
       <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Start</a>
       <a href="workspace/" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-primary">Enter Green Workspace ↗</a>
+      <div class="pt-3 mt-1 border-t border-light-outline-variant flex flex-col gap-2">
+        <a href="mailto:theplanner.green@gmail.com?subject=Starting%20a%20Green%20Project" class="font-label text-label-sm tracking-wider text-light-on-surface-variant hover:text-light-primary">✉ theplanner.green@gmail.com</a>
+        <div class="flex items-center gap-4">
+          <a href="tel:+919833455045" class="font-label text-label-sm uppercase text-light-primary hover:underline">✆ +91 98334 55045</a>
+          <a href="https://wa.me/919833455045?text=Hello%20The%20Green%20Planner%2C%20I%20would%20like%20to%20start%20a%20green%20project." target="_blank" rel="noopener" class="font-label text-label-sm uppercase text-light-tertiary hover:underline">WhatsApp ↗</a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -217,6 +224,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </a>
           <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none border border-light-on-primary/60 text-light-on-primary hover:bg-light-on-primary hover:text-light-primary transition-colors duration-state-change">
             <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start a Green Project</span>
+          </a>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-light-on-primary/85">
+          <a href="mailto:theplanner.green@gmail.com?subject=Starting%20a%20Green%20Project" class="inline-flex items-center gap-2 font-label text-label-sm tracking-wider hover:text-sage transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
+            <span>theplanner.green@gmail.com</span>
+          </a>
+          <a href="tel:+919833455045" class="inline-flex items-center gap-2 font-label text-label-sm tracking-wider hover:text-sage transition-colors">
+            <svg class="w-4 h-4 shrink-0 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.2a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+91 98334 55045</span>
+          </a>
+          <a href="https://wa.me/919833455045?text=Hello%20The%20Green%20Planner%2C%20I%20would%20like%20to%20start%20a%20green%20project." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-label text-label-sm uppercase text-sage hover:underline">
+            <span>WhatsApp Studio ↗</span>
           </a>
         </div>
       </div>
@@ -424,10 +444,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               A greener world is built together.
             </h2>
           </div>
-          <a href="workspace/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change self-start lg:self-auto shrink-0">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Join the Green Network</span>
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-          </a>
+          <div class="flex flex-wrap items-center gap-3 self-start lg:self-auto shrink-0">
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-none bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Connect With Us</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a href="workspace/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Green Workspace</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
@@ -470,24 +496,105 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
-    <!-- 06 — START SOMETHING GREEN -->
-    <section id="contact" class="bg-earth-light py-20 lg:py-28">
-      <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-6">
-        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Start Something Green / 003</span>
-        <h2 data-design-text-token="display-xl" class="font-display text-display-lg-mobile md:text-display-xl text-light-on-surface">
-          What shall we create?
-        </h2>
-        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-lg">
-          Bring us your land, your idea, your project, or your vision.
-        </p>
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="mailto:theplanner.green@gmail.com" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start a Project</span>
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-          </a>
-          <a href="workspace/" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
-            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Enter Green Workspace</span>
-          </a>
+    <!-- 06 — START SOMETHING GREEN / CONNECT -->
+    <section id="contact" class="bg-earth-light py-20 lg:py-28 border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Start Something Green / 003</span>
+          <h2 data-design-text-token="display-xl" class="font-display text-display-lg-mobile md:text-display-xl text-light-on-surface">
+            What shall we create?
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty">
+            Bring us your land, your idea, your project, or your vision. Reach out directly by email, phone, or WhatsApp to start a green project or collaborate with our studio.
+          </p>
+
+          <!-- Direct Contact Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <a href="mailto:theplanner.green@gmail.com?subject=Starting%20a%20Green%20Project" class="bg-light-surface border border-light-outline-variant hover:border-light-primary p-5 flex flex-col justify-between gap-3 group transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-light-tertiary">Email Studio</span>
+                <svg class="w-4 h-4 text-light-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </div>
+              <div>
+                <span class="block font-headline text-title-lg text-light-on-surface break-all">theplanner.green@gmail.com</span>
+                <span class="block font-body text-body-sm text-light-on-surface-variant mt-0.5">Send project briefs, drawings, or partnership inquiries</span>
+              </div>
+            </a>
+
+            <div class="bg-light-surface border border-light-outline-variant hover:border-light-primary p-5 flex flex-col justify-between gap-3 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-light-tertiary">Call or WhatsApp</span>
+                <span class="font-label text-[11px] uppercase px-2 py-0.5 bg-light-secondary-container text-light-on-secondary-container rounded-full">India · +91</span>
+              </div>
+              <div>
+                <a href="tel:+919833455045" class="block font-headline text-headline-sm text-light-on-surface hover:text-light-primary transition-colors">+91 98334 55045</a>
+                <div class="flex flex-wrap items-center gap-4 mt-1.5">
+                  <a href="tel:+919833455045" class="font-label text-label-sm uppercase text-light-primary hover:underline">Call 9833455045 ↗</a>
+                  <a href="https://wa.me/919833455045?text=Hello%20The%20Green%20Planner%2C%20I%20would%20like%20to%20connect%20about%20a%20green%20project." target="_blank" rel="noopener" class="font-label text-label-sm uppercase text-light-tertiary hover:underline">Chat on WhatsApp ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="mailto:theplanner.green@gmail.com?subject=Starting%20a%20Green%20Project" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Email Us</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a href="https://wa.me/919833455045?text=Hello%20The%20Green%20Planner%2C%20I%20would%20like%20to%20start%20a%20green%20project." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-light-secondary text-light-on-secondary hover:opacity-95 transition-opacity">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">WhatsApp 9833455045</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a href="tel:+919833455045" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Call +91 98334 55045</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Project Brief Composer (sends via Email or WhatsApp) -->
+        <div class="lg:col-span-5 bg-light-surface border border-light-outline-variant p-6 lg:p-7 flex flex-col gap-4">
+          <div>
+            <span class="font-label text-label-sm uppercase text-light-tertiary">Quick Project Brief</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface mt-0.5">Start a conversation</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Share a few details and launch your inquiry directly via WhatsApp (+91 98334 55045) or Email (theplanner.green@gmail.com).</p>
+          </div>
+
+          <form id="project-inquiry-form" class="flex flex-col gap-3.5">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Your Name</span>
+              <input id="inq-name" type="text" placeholder="Name or organisation" required class="w-full text-sm bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary">
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Project Focus</span>
+                <select id="inq-focus" class="w-full text-sm bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary">
+                  <option value="Bamboo Architecture & Pavilions">Bamboo Architecture &amp; Pavilions</option>
+                  <option value="Land & Ecological Masterplanning">Land &amp; Ecological Masterplanning</option>
+                  <option value="Eco Resort & Hospitality">Eco Resort &amp; Hospitality</option>
+                  <option value="Natural Materials & Supply Chain">Natural Materials &amp; Supply Chain</option>
+                  <option value="Collaboration / Green Network">Collaboration / Green Network</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Site / Location</span>
+                <input id="inq-location" type="text" placeholder="City, state, or site area" class="w-full text-sm bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Project Vision or Notes</span>
+              <textarea id="inq-notes" rows="3" placeholder="Tell us about your land, timeline, or idea..." class="w-full text-sm bg-light-surface-container-lowest border-light-outline-variant focus:border-light-primary focus:ring-light-primary"></textarea>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <button type="submit" data-send-via="whatsapp" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md uppercase transition-colors">
+                <span>Send via WhatsApp</span>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </button>
+              <button type="button" id="inq-email-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-label-md uppercase transition-colors">
+                <span>Send via Email</span>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -495,13 +602,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Footer -->
   <footer class="bg-light-primary text-light-on-primary py-12">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-6">
-      <div class="flex flex-col gap-1">
-        <span data-design-text-token="title-sm" class="font-title text-title-sm uppercase tracking-widest">The Green Planner</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-sage">Ecodesign Thinktank</span>
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col gap-8">
+      <div class="flex flex-wrap items-start justify-between gap-8 pb-8 border-b border-light-on-primary/15">
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm uppercase tracking-widest">The Green Planner</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-sage">Ecodesign Thinktank · Architecture / Ecology / Development</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+          <a href="mailto:theplanner.green@gmail.com?subject=Starting%20a%20Green%20Project" class="font-label text-label-md text-light-on-primary hover:text-sage transition-colors">✉ theplanner.green@gmail.com</a>
+          <a href="tel:+919833455045" class="font-label text-label-md text-light-on-primary hover:text-sage transition-colors">✆ +91 98334 55045</a>
+          <a href="https://wa.me/919833455045?text=Hello%20The%20Green%20Planner%2C%20I%20would%20like%20to%20connect%20about%20a%20green%20project." target="_blank" rel="noopener" class="font-label text-label-md uppercase text-sage hover:underline">WhatsApp ↗</a>
+        </div>
       </div>
-      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Architecture / Ecology / Development</span>
-      <div class="flex items-center gap-5"><a href="workspace/" class="font-label text-label-sm uppercase text-sage hover:underline">Workspace</a><a href="cms/" class="font-label text-label-sm uppercase text-sage hover:underline">Media CMS</a><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">© The Green Planner</span></div>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/75">India · Working Everywhere</span>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="#contact" class="font-label text-label-sm uppercase text-sage hover:underline">Start a Project</a>
+          <a href="workspace/" class="font-label text-label-sm uppercase text-sage hover:underline">Workspace</a>
+          <a href="cms/" class="font-label text-label-sm uppercase text-sage hover:underline">Media CMS</a>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">© The Green Planner</span>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -530,12 +651,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div id="story-chapters" class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-light-outline-variant"></div>
     </div>
 
-    <div class="sticky bottom-0 bg-light-surface border-t border-light-outline-variant px-6 py-4 flex items-center justify-between gap-4">
-      <span id="story-footer-code" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">GW-PORT-002 · 6-Stage Ecological Case Study</span>
-      <a href="workspace/" class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
-        <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Open in Green Workspace</span>
-        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
+    <div class="sticky bottom-0 bg-light-surface border-t border-light-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-col">
+        <span id="story-footer-code" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">GW-PORT-002 · 6-Stage Ecological Case Study</span>
+        <span class="font-label text-[11px] text-light-on-surface-variant">theplanner.green@gmail.com · <a href="tel:+919833455045" class="text-light-primary hover:underline">+91 98334 55045</a></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a id="story-whatsapp-cta" href="https://wa.me/919833455045" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+          <span class="font-label text-label-md uppercase">Start Similar Project</span>
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a id="story-email-cta" href="mailto:theplanner.green@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-2.5 border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors">
+          <span class="font-label text-label-md uppercase">Email Studio</span>
+        </a>
+      </div>
     </div>
   </dialog>
 
@@ -633,6 +762,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!p) return;
       document.getElementById("story-code").textContent = p.id;
       document.getElementById("story-footer-code").textContent = `${p.id} · 6-Stage Ecological Case Study`;
+      const waMsg = encodeURIComponent(`Hello The Green Planner, I explored ${p.title} (${p.id}) on thegreenplanner.in and would like to discuss a project.`);
+      document.getElementById("story-whatsapp-cta").href = `https://wa.me/919833455045?text=${waMsg}`;
+      const emSubj = encodeURIComponent(`Project Inquiry — Reference: ${p.title} (${p.id})`);
+      document.getElementById("story-email-cta").href = `mailto:theplanner.green@gmail.com?subject=${emSubj}&body=${waMsg}`;
       document.getElementById("story-status").textContent = p.status;
       document.getElementById("story-title").textContent = p.title;
       document.getElementById("story-meta").textContent = `${p.type} · ${p.location}`;
@@ -823,6 +956,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     applySlots(cmsState.slots);
     renderProjects();
     renderArchive();
+
+    // Quick Project Brief Composer (WhatsApp + Email)
+    const inqForm = document.getElementById("project-inquiry-form");
+    function buildInquiryText() {
+      const name = (document.getElementById("inq-name").value || "").trim() || "Prospective Client";
+      const focus = document.getElementById("inq-focus").value;
+      const loc = (document.getElementById("inq-location").value || "").trim();
+      const notes = (document.getElementById("inq-notes").value || "").trim();
+      return {
+        subject: `Green Project Inquiry: ${focus}${loc ? " (" + loc + ")" : ""} — ${name}`,
+        body: [
+          `Hello The Green Planner,`,
+          ``,
+          `Name: ${name}`,
+          `Focus: ${focus}`,
+          loc ? `Location / Site: ${loc}` : null,
+          notes ? `Project Notes: ${notes}` : null
+        ].filter(Boolean).join("\n")
+      };
+    }
+    if (inqForm) {
+      inqForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const { body } = buildInquiryText();
+        window.open(`https://wa.me/919833455045?text=${encodeURIComponent(body)}`, "_blank", "noopener");
+      });
+      document.getElementById("inq-email-btn").addEventListener("click", () => {
+        const { subject, body } = buildInquiryText();
+        window.location.href = `mailto:theplanner.green@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+    }
     initCms();
   </script>
 

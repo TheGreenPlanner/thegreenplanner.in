@@ -230,6 +230,7 @@
       <a class="side-link" href="#places"><span class="side-icon">⌖</span>Maps & Land</a>
       <a class="side-link" href="#people"><span class="side-icon">♧</span>Community</a>
       <a class="side-link" href="../cms/"><span class="side-icon">⚙</span>Media CMS</a>
+      <a class="side-link" href="#connect"><span class="side-icon">✆</span>Start Project</a>
       <div class="side-promo"><img data-cms-slot="workspace.sidePromo" src="../assets/crops/rashtrapati-viewing-deck.jpg" alt="Rashtrapati Udyan bamboo viewing deck" loading="lazy"><p>A greener built future.</p></div>
     </nav>
 
@@ -294,6 +295,15 @@
     </main>
 
     <aside class="right-column" aria-label="Workspace information panels">
+            <section class="panel" id="connect" style="border-color:#173a2d;background:#f4f6ef">
+        <div class="panel-heading"><h2>Start a Project</h2><a href="../#contact">Brief →</a></div>
+        <p style="margin:0 0 8px;color:#42533f;font-size:8.5px;line-height:1.5">Connect directly with The Green Planner studio for land planning, bamboo architecture, or material sourcing.</p>
+        <div style="display:grid;gap:6px;font-size:8.5px">
+          <a href="mailto:theplanner.green@gmail.com?subject=Starting%20a%20Green%20Project" style="display:block;padding:7px 8px;background:#fff;border:1px solid #dcdad0;font-weight:600;word-break:break-all">✉ theplanner.green@gmail.com</a>
+          <a href="tel:+919833455045" style="display:block;padding:7px 8px;background:#fff;border:1px solid #dcdad0;font-weight:600">✆ +91 98334 55045</a>
+          <a href="https://wa.me/919833455045?text=Hello%20The%20Green%20Planner%2C%20I%20would%20like%20to%20start%20a%20green%20project." target="_blank" rel="noopener" style="display:block;padding:8px;text-align:center;background:#173a2d;color:#fff;letter-spacing:.08em;text-transform:uppercase;font-size:8px">WhatsApp 9833455045 ↗</a>
+        </div>
+      </section>
       <section class="panel" id="assistant">
         <div class="panel-heading"><h2>AI Assistant</h2><a href="#assistant">Preview →</a></div>
         <div class="ask-box"><span>Ask about land, design, materials, carbon or suppliers...</span><b aria-hidden="true">→</b></div>
@@ -333,7 +343,10 @@
     const input = document.getElementById("assistant-input");
 
     function showPreviewMessage(topic) {
-      response.textContent = `${topic}: this interface is a visual prototype and is not connected to project records, AI services or calculation data.`;
+      const safeTopic = String(topic || "Green Project Inquiry").replace(/[<>&"]/g, "");
+      const wa = `https://wa.me/919833455045?text=${encodeURIComponent("Hello The Green Planner, I want to discuss: " + topic)}`;
+      const em = `mailto:theplanner.green@gmail.com?subject=${encodeURIComponent("Green Planner Inquiry: " + topic)}`;
+      response.innerHTML = `<strong>${safeTopic}</strong> — Ready to explore this for your site or project? Connect directly with our studio: <a href="${wa}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600">WhatsApp +91 98334 55045 ↗</a> · <a href="tel:+919833455045" style="text-decoration:underline;font-weight:600">Call</a> · <a href="${em}" style="text-decoration:underline;font-weight:600">theplanner.green@gmail.com</a>`;
       response.classList.add("is-visible");
       response.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
