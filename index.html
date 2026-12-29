@@ -157,6 +157,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="#people" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">Ideas</a>
         <a href="#people" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">People</a>
         <a href="#plan" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">About</a>
+        <a href="#archive" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">Archive</a>
+        <a href="cms/" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">CMS</a>
         <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">Start</a>
         <a href="workspace/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
           <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Workspace</span>
@@ -177,6 +179,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <a href="#people" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Ideas</a>
       <a href="#people" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">People</a>
       <a href="#plan" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">About</a>
+      <a href="#archive" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Archive</a>
+      <a href="cms/" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Media CMS</a>
       <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Start</a>
       <a href="workspace/" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-primary">Enter Green Workspace ↗</a>
     </div>
@@ -185,7 +189,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <main>
     <!-- 01 — GREEN: Cinematic Hero -->
     <section id="home" class="relative bg-light-primary text-light-on-primary min-h-[88vh] flex flex-col justify-between overflow-hidden">
-      <img src="assets/images/green_hero.jpg" alt="Sweeping bamboo architectural pavilion overlooking a misty valley" class="absolute inset-0 w-full h-full object-cover opacity-55">
+      <img data-cms-slot="landing.hero" src="assets/images/green_hero.jpg" alt="Sweeping bamboo architectural pavilion overlooking a misty valley" class="absolute inset-0 w-full h-full object-cover opacity-55">
       <div class="absolute inset-0 bg-gradient-to-br from-light-primary/95 via-light-primary/70 to-light-primary/35 pointer-events-none"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-10 pt-20 pb-12 flex flex-col gap-8">
@@ -227,7 +231,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section id="projects" class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div class="flex flex-col gap-3">
-          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Selected work / 001—006</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Selected work / 001—008</span>
           <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
             Made with the living world.
           </h2>
@@ -250,6 +254,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </button>
         <button type="button" data-filter="land" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
           <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Land &amp; Ecology</span>
+        </button>
+        <button type="button" data-filter="materials" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Materials &amp; Craft</span>
         </button>
         <button type="button" data-filter="research" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center px-4 py-2 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
           <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Research</span>
@@ -296,7 +303,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="lg:col-span-5 flex flex-col gap-3">
           <div class="overflow-hidden aspect-[4/3] border border-light-on-primary/20">
-            <img src="assets/images/kudremukh_forest.jpg" alt="Western Ghats forest watershed and ecological corridor" class="w-full h-full object-cover">
+            <img data-cms-slot="landing.build.land" src="assets/images/kudremukh_forest.jpg" alt="Western Ghats forest watershed and ecological corridor" class="w-full h-full object-cover">
           </div>
           <div class="flex items-center justify-between gap-4">
             <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-sage">Land Intelligence</span>
@@ -332,7 +339,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </div>
           <div class="lg:col-span-5 overflow-hidden aspect-[16/9] bg-light-surface-container">
-            <img src="assets/images/panchvati_farms.jpg" alt="Regenerative land masterplan and food forest" class="w-full h-full object-cover">
+            <img data-cms-slot="landing.build.masterplan" src="assets/images/panchvati_farms.jpg" alt="Regenerative land masterplan and food forest" class="w-full h-full object-cover">
           </div>
         </article>
 
@@ -347,7 +354,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </div>
           <div class="lg:col-span-5 overflow-hidden aspect-[16/9] bg-light-surface-container">
-            <img src="assets/images/earth_life.jpg" alt="Natural materials and architectural drawings" class="w-full h-full object-cover">
+            <img data-cms-slot="landing.build.architecture" src="assets/crops/bamboo-geodesic-spaceframe.jpg" alt="Geodesic structural bamboo spaceframe and steel hub geometry" class="w-full h-full object-cover">
           </div>
         </article>
 
@@ -362,9 +369,48 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </div>
           <div class="lg:col-span-5 overflow-hidden aspect-[16/9] bg-light-surface-container">
-            <img src="assets/images/bamboo_craft.jpg" alt="Master craftsperson and architect inspecting bamboo joinery" class="w-full h-full object-cover">
+            <img data-cms-slot="landing.build.execution" src="assets/crops/bamboo-craft-site-team.jpg" alt="Artisans and architect executing natural flooring under bamboo spaceframe on site" class="w-full h-full object-cover">
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- 04B — VISUAL ARCHIVE & CONCEPT BOARDS (CMS-MANAGED DRIVE ASSETS) -->
+    <section id="archive" class="bg-light-surface border-t border-light-outline-variant py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Visual Archive · 25 Tagged Studio Assets</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              Concept boards, craft &amp; Green OS.
+            </h2>
+          </div>
+          <div class="flex flex-col items-start lg:items-end gap-3">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty lg:text-right">
+              Architectural studies, bamboo joinery boards, and Green OS interface screens synced from the Green Website media library with discipline &amp; ontology tags.
+            </p>
+            <a href="cms/" class="inline-flex items-center gap-2 px-4 py-2 border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors">
+              <span class="font-label text-label-sm uppercase">Manage Media &amp; Tags in CMS</span>
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Asset Type & Tag Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter visual archive by asset type">
+            <button type="button" data-archive-type="all" aria-pressed="true" class="archive-type-chip inline-flex items-center px-3.5 py-1.5 rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm uppercase transition-colors">All 25 Assets</button>
+            <button type="button" data-archive-type="editorial-board" aria-pressed="false" class="archive-type-chip inline-flex items-center px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface hover:border-light-primary font-label text-label-sm uppercase transition-colors">Architectural Boards</button>
+            <button type="button" data-archive-type="photograph" aria-pressed="false" class="archive-type-chip inline-flex items-center px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface hover:border-light-primary font-label text-label-sm uppercase transition-colors">Full-Bleed Renders</button>
+            <button type="button" data-archive-type="platform-ui" aria-pressed="false" class="archive-type-chip inline-flex items-center px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-transparent text-light-on-surface hover:border-light-primary font-label text-label-sm uppercase transition-colors">Green OS Screens</button>
+          </div>
+          <div id="active-tag-pill" hidden class="inline-flex items-center gap-2 px-3 py-1 bg-light-secondary-container text-light-on-secondary-container rounded-full font-label text-label-sm uppercase">
+            <span id="active-tag-label"></span>
+            <button type="button" id="clear-tag-filter" aria-label="Clear tag filter" class="hover:underline">× Clear</button>
+          </div>
+        </div>
+
+        <div id="archive-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
@@ -455,7 +501,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-sage">Ecodesign Thinktank</span>
       </div>
       <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Architecture / Ecology / Development</span>
-      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">© The Green Planner</span>
+      <div class="flex items-center gap-5"><a href="workspace/" class="font-label text-label-sm uppercase text-sage hover:underline">Workspace</a><a href="cms/" class="font-label text-label-sm uppercase text-sage hover:underline">Media CMS</a><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">© The Green Planner</span></div>
     </div>
   </footer>
 
@@ -475,8 +521,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </button>
     </div>
 
-    <div class="p-6 flex flex-col gap-6">
-      <img id="story-image" src alt class="w-full h-72 object-cover bg-light-surface-container">
+    <div class="p-6 flex flex-col gap-5">
+      <img id="story-image" src alt class="w-full max-h-[420px] object-contain bg-light-surface-container border border-light-outline-variant">
+      <div id="story-gallery" class="flex items-center gap-2.5 overflow-x-auto pb-1"></div>
+      <div id="story-tags" class="flex flex-wrap items-center gap-1.5"></div>
       <p id="story-lead" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty"></p>
 
       <div id="story-chapters" class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-light-outline-variant"></div>
@@ -491,139 +539,76 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </dialog>
 
+  <!-- Full-Resolution Archive Lightbox Modal -->
+  <dialog id="board-lightbox-dialog" aria-labelledby="lightbox-title" class="bg-light-surface text-light-on-surface border border-light-outline-variant p-0 max-w-5xl w-[95vw] max-h-[92vh] overflow-y-auto">
+    <div class="sticky top-0 z-10 bg-light-surface border-b border-light-outline-variant px-6 py-4 flex items-start justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="lightbox-id" class="font-label text-label-sm uppercase text-light-tertiary"></span>
+          <span id="lightbox-placement" class="font-label text-label-sm uppercase px-2 py-0.5 bg-light-secondary-container text-light-on-secondary-container rounded-full"></span>
+        </div>
+        <h2 id="lightbox-title" class="font-headline text-headline-sm text-light-on-surface"></h2>
+      </div>
+      <button id="close-lightbox-btn" type="button" aria-label="Close board preview" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="p-6 flex flex-col gap-4">
+      <img id="lightbox-image" src="" alt="" class="w-full max-h-[68vh] object-contain bg-light-surface-container border border-light-outline-variant">
+      <p id="lightbox-caption" class="font-body text-body-md text-light-on-surface-variant"></p>
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-light-outline-variant">
+        <div id="lightbox-tags" class="flex flex-wrap items-center gap-1.5"></div>
+        <a id="lightbox-cms-link" href="cms/" class="font-label text-label-sm uppercase text-light-primary hover:underline">Edit tags in CMS ↗</a>
+      </div>
+    </div>
+  </dialog>
+
   <script>
-    const projects = [
-      {
-        id: "GW-PORT-001",
-        title: "Vedic Farm",
-        location: "NCR · Ecological Site",
-        category: "land",
-        type: "Land & Ecology · Retreat",
-        status: "Concept & Planning",
-        story: "Regenerative farmstead and organic thatched garden pavilions anchored in native biodiversity.",
-        image: "assets/images/vedic_farm.jpg",
-        chapters: [
-          { code: "01 — SITE", text: "Agricultural parcel planned around existing tree lines, seasonal water retention, and solar orientation." },
-          { code: "02 — IDEA", text: "Low-rise organic thatched pavilions nestled within productive food-forest gardens." },
-          { code: "03 — MATERIAL", text: "Treated bamboo frame, breathable natural thatch, and locally dressed stone plinths." },
-          { code: "04 — DESIGN", text: "Deep overhanging eaves and open-air decks tuned for passive shade and natural cross-ventilation." },
-          { code: "05 — BUILD", text: "Phased ecological site preparation, soil regeneration, and craft-led timber-bamboo assembly." },
-          { code: "06 — IMPACT", text: "Designed to prioritise rainwater percolation, native planting, and low-embodied-carbon shelter." }
-        ]
-      },
-      {
-        id: "GW-PORT-002",
-        title: "Rashtrapati Udhyan",
-        location: "Dehradun · Park 2 Wellness Sanctuary",
-        category: "architecture",
-        type: "Bamboo Architecture · Yogashala",
-        status: "Design Proposal",
-        story: "Four bamboo structures—Yoga Pavilion, Viewing Deck, Machan, and Gazebo—alongside the Three-Bubble Yogashala study.",
-        image: "assets/images/rashtrapati_udhyan.jpg",
-        chapters: [
-          { code: "01 — SITE", text: "Garden sanctuary setting accommodating 30 + 1 yoga mats on an elevated, shaded timber deck." },
-          { code: "02 — IDEA", text: "Three-bubble sculptural bamboo canopy creating an open, column-free wellness hall." },
-          { code: "03 — MATERIAL", text: "Pure structural bamboo (ISO 22156:2021) paired with thatch, bamboo shingle, or cool-roof options." },
-          { code: "04 — DESIGN", text: "Evaluated across three roof forms (Thatch Dune, Winged Clerestory, and Sleek Vault) for wind and seismic zones." },
-          { code: "05 — BUILD", text: "Prefabricated curved bamboo trusses and stone-clad pedestal bases for clean site assembly." },
-          { code: "06 — IMPACT", text: "Natural daylighting, open perimeter ventilation, and comparative cost-carbon roof studies." }
-        ]
-      },
-      {
-        id: "GW-PORT-003",
-        title: "Camel Shelter Pavilion",
-        location: "Dharampur, Gujarat",
-        category: "bamboo",
-        type: "Natural Structures · Bamboo",
-        status: "Work in Progress",
-        story: "Structural gridshell geometry and natural materials in an arid landscape.",
-        image: "assets/images/camel_shelter.jpg",
-        chapters: [
-          { code: "01 — SITE", text: "Semi-arid pastureland in Dharampur with high diurnal temperature swings." },
-          { code: "02 — IDEA", text: "Long-span catenary vault providing deep shade and uninterrupted herd shelter." },
-          { code: "03 — MATERIAL", text: "Dendrocalamus strictus bamboo culms, steel dowel pins, and breathable thatch." },
-          { code: "04 — DESIGN", text: "Parametric gridshell lattice calibrated for wind uplift and rapid assembly." },
-          { code: "05 — BUILD", text: "Pre-bent bamboo arches pinned on site using simple hand jigs." },
-          { code: "06 — IMPACT", text: "Targeted 1,500 sq.ft shaded span designed to avoid conventional structural steel beams." }
-        ]
-      },
-      {
-        id: "GW-PORT-004",
-        title: "Panchvati Eco Farms",
-        location: "Faridabad, Haryana",
-        category: "land",
-        type: "Ecological Development",
-        status: "Work in Progress",
-        story: "Ecology, community, and regenerative living anchored by food forests.",
-        image: "assets/images/panchvati_farms.jpg",
-        chapters: [
-          { code: "01 — SITE", text: "Degraded agricultural parcel bordering the Aravalli foothills." },
-          { code: "02 — IDEA", text: "Swale-and-bund water harvesting paired with clustered earth homesteads." },
-          { code: "03 — MATERIAL", text: "Compressed stabilized earth blocks (CSEB) pressed from site-excavated soil." },
-          { code: "04 — DESIGN", text: "Passive solar courtyard homes with deep verandas and ventilated clay roofs." },
-          { code: "05 — BUILD", text: "Phased soil pressing and community-led native tree planting." },
-          { code: "06 — IMPACT", text: "Ongoing groundwater recharge and multi-strata permaculture restoration." }
-        ]
-      },
-      {
-        id: "GW-PORT-005",
-        title: "Green Learning Space",
-        location: "Manav Rachna",
-        category: "bamboo",
-        type: "Education · Bamboo",
-        status: "Exploratory Concept",
-        story: "Nature as an open-air learning environment for students and builders.",
-        image: "assets/images/green_learning.jpg",
-        chapters: [
-          { code: "01 — SITE", text: "Shaded campus grove envisioned as an outdoor studio and workshop." },
-          { code: "02 — IDEA", text: "Wall-less pavilion dissolving the boundary between classroom and forest." },
-          { code: "03 — MATERIAL", text: "Laminated bamboo columns, salvaged timber benches, and woven reed screens." },
-          { code: "04 — DESIGN", text: "Clear-span hyperbolic roof letting diffused north light wash the studio floor." },
-          { code: "05 — BUILD", text: "Conceived as a live hands-on BioArchitects student build." },
-          { code: "06 — IMPACT", text: "Planned for 60+ learners per session with passive natural cooling." }
-        ]
-      },
-      {
-        id: "GW-PORT-006",
-        title: "Earth & Life Research",
-        location: "Green Thinktank",
-        category: "research",
-        type: "Natural Building Systems · Research",
-        status: "Ongoing Research",
-        story: "Materials, microclimate, and natural construction systems built to endure.",
-        image: "assets/images/earth_life.jpg",
-        chapters: [
-          { code: "01 — SITE", text: "Cross-climatic material testing across humid coastal and dry northern zones." },
-          { code: "02 — IDEA", text: "Codifying straw-clay, lime, and bamboo assemblies into repeatable details." },
-          { code: "03 — MATERIAL", text: "Rammed earth, rice-straw bales, hydraulic lime, and bio-resins." },
-          { code: "04 — DESIGN", text: "Modular wall and roof section library with thermal lag documentation." },
-          { code: "05 — BUILD", text: "1:1 material mockups evaluated for monsoon durability and assembly." },
-          { code: "06 — IMPACT", text: "Open material intelligence feeding directly into Green OS carbon accounting." }
-        ]
-      }
-    ];
+    const CMS_STORAGE_KEY = "tgp_cms_catalog_v1";
+    let cmsState = {"version": "1.0.0", "updatedAt": "2026-12-29T18:00:00Z", "driveFolderUrl": "https://drive.google.com/drive/folders/1EgGpUO5e5voodCUQd1XcJvYYX11VhwZL", "taxonomy": {"disciplines": [{"id": "all", "label": "All Work"}, {"id": "architecture", "label": "Architecture"}, {"id": "bamboo", "label": "Bamboo"}, {"id": "land", "label": "Land & Ecology"}, {"id": "materials", "label": "Materials & Craft"}, {"id": "research", "label": "Research & Platform"}], "assetTypes": [{"id": "all", "label": "All Assets"}, {"id": "photograph", "label": "Site & Render Photos"}, {"id": "editorial-board", "label": "Concept & Editorial Boards"}, {"id": "platform-ui", "label": "Green OS & Platform Screens"}]}, "slots": {"landing.hero": "assets/images/green_hero.jpg", "landing.build.land": "assets/images/kudremukh_forest.jpg", "landing.build.masterplan": "assets/images/panchvati_farms.jpg", "landing.build.architecture": "assets/crops/bamboo-geodesic-spaceframe.jpg", "landing.build.execution": "assets/crops/bamboo-craft-site-team.jpg", "workspace.hero": "assets/crops/atmavan-pool-pavilion.jpg", "workspace.sidePromo": "assets/crops/rashtrapati-viewing-deck.jpg", "workspace.universe.places": "assets/images/kudremukh_forest.jpg", "workspace.universe.projects": "assets/crops/atmavan-pool-pavilion.jpg", "workspace.universe.materials": "assets/crops/material-balcooa-poles.jpg", "workspace.universe.products": "assets/crops/product-bamboo-lounge-chair.jpg", "workspace.universe.people": "assets/crops/people-bamboo-studio-team.jpg", "workspace.universe.knowledge": "assets/crops/bamboo-steel-hub-node.jpg"}, "projects": [{"id": "GW-PORT-001", "title": "Atma-Van Wellness Retreat", "location": "Tuem · Pernem, Goa", "category": "architecture", "type": "Eco Resort · Bamboo Hospitality", "status": "Design Development", "story": "Hillside regenerative wellness sanctuary weaving sweeping bamboo canopies, reflection pools, and tropical forest ecology.", "image": "assets/crops/atmavan-pool-pavilion.jpg", "boardImage": "assets/boards/board-11-green-built-environments.jpg", "gallery": ["assets/crops/atmavan-pool-pavilion.jpg", "assets/boards/board-11-green-built-environments.jpg", "assets/boards/board-14-our-vision-harmony.jpg", "assets/boards/ui-06-build-3d-bim-atmavan.jpg", "assets/boards/ui-07-planner-project-atmavan.jpg"], "tags": ["Architecture", "Hospitality", "Bamboo Canopy", "MAT-001", "CMP-004", "Goa", "Wellness"], "driveSource": "Green Built Environments Pavilion.png", "chapters": [{"code": "01 — SITE", "text": "2.4 ha forested hillside and river-edge microclimate in Tuem, Goa."}, {"code": "02 — IDEA", "text": "Open-air undulating bamboo pavilion framing valley mist and stillness."}, {"code": "03 — MATERIAL", "text": "Treated Balcooa structural culms (MAT-001), stone plinths (CMP-003), and natural thatch."}, {"code": "04 — DESIGN", "text": "3D BIM-coordinated hyperbolic arches cantilevered over calm reflection pools."}, {"code": "05 — BUILD", "text": "Clustered column bundles anchored to raised laterite and dressed stone pedestals."}, {"code": "06 — IMPACT", "text": "Low-embodied-carbon hospitality rooted in native watershed and forest stewardship."}]}, {"id": "GW-PORT-002", "title": "Rashtrapati Udyan Pavilions", "location": "Dehradun · Park 2 Wellness Sanctuary", "category": "architecture", "type": "Public Landscape · Bamboo Architecture", "status": "Design Proposal", "story": "Four signature public bamboo structures—Yoga Pavilion, Viewing Deck, Forest Machan, and Garden Gazebo—set within Dehradun's public parkland.", "image": "assets/crops/rashtrapati-viewing-deck.jpg", "boardImage": "assets/boards/board-01-bamboo-nature-in-form.jpg", "gallery": ["assets/crops/rashtrapati-viewing-deck.jpg", "assets/crops/rashtrapati-gazebo.jpg", "assets/crops/rashtrapati-machan.jpg", "assets/crops/elevated-orchard-machan.jpg", "assets/boards/board-01-bamboo-nature-in-form.jpg", "assets/boards/board-13-natural-solutions-machan.jpg"], "tags": ["Architecture", "Public Park", "Yogashala", "Viewing Deck", "Machan", "MAT-001", "CMP-008", "Dehradun"], "driveSource": "Bamboo Architecture_ Nature in Form.png", "chapters": [{"code": "01 — SITE", "text": "Public botanical sanctuary in Dehradun accommodating wellness and elevated forest views."}, {"code": "02 — IDEA", "text": "Sculptural three-bubble Yoga Pavilion paired with an elevated Viewing Deck, Machan, and Gazebo."}, {"code": "03 — MATERIAL", "text": "ISO 22156:2021 structural bamboo paired with bamboo shingles and woven soffit mats."}, {"code": "04 — DESIGN", "text": "Long-span curved bamboo arches engineered for Himalayan foothill wind and seismic zones."}, {"code": "05 — BUILD", "text": "Prefabricated twin-culm trusses (CMP-013) on raised stone-clad pedestals (+0.60m HWM)."}, {"code": "06 — IMPACT", "text": " Biophilic public civic architecture celebrating Indian bamboo craftsmanship."}]}, {"id": "GW-PORT-003", "title": "DUNES — Camel Shelter Pavilion", "location": "Jiva Maitri Dham · Dharampur, Gujarat", "category": "bamboo", "type": "Animal Welfare · Bamboo Gridshell", "status": "Site Execution", "story": "An 8,000 sq.ft undulating dune-form bamboo vault engineered for generous shade, passive airflow, and animal well-being.", "image": "assets/boards/board-15-sunlit-bamboo-pavilion.jpg", "boardImage": "assets/boards/board-05-dunes-camel-shelter-poster.jpg", "gallery": ["assets/boards/board-15-sunlit-bamboo-pavilion.jpg", "assets/crops/dunes-camel-vault-interior.jpg", "assets/crops/dunes-stone-plinth-joinery.jpg", "assets/boards/board-05-dunes-camel-shelter-poster.jpg", "assets/boards/board-06-dunes-editorial-slide.jpg", "assets/boards/board-03-vision-taking-shape.jpg"], "tags": ["Bamboo", "Gridshell", "Animal Welfare", "8000 sq.ft", "Stone Plinth", "CMP-003", "CMP-013", "Gujarat"], "driveSource": "DUNES Camel Shelter Pavilion Poster.png", "chapters": [{"code": "01 — SITE", "text": "Jiva Maitri Dham sanctuary in Dharampur with high solar exposure and warm semi-arid winds."}, {"code": "02 — IDEA", "text": "Multi-bay dune-like catenary bamboo vaults creating ~8,000 sq.ft of cool, column-free shade."}, {"code": "03 — MATERIAL", "text": "Structural bamboo rib arches, woven split-bamboo ceiling mats, and river-stone pedestals."}, {"code": "04 — DESIGN", "text": "Cross-braced diagrid vault lattice calibrated for wind uplift and deep thermal shading."}, {"code": "05 — BUILD", "text": "Elevated rubble-masonry drums protecting bamboo bases from moisture and herd contact."}, {"code": "06 — IMPACT", "text": "Compassionate, zero-steel-beam shelter lowering radiant heat for resident camels."}]}, {"id": "GW-PORT-004", "title": "Vedic Farm & Bamboo Eco-Gate", "location": "NCR · Ecological Retreat", "category": "land", "type": "Land & Ecology · Arrival Architecture", "status": "Concept & Masterplan", "story": "Signature golden-hour bamboo gateway and regenerative farmstead anchored in native palm groves and productive food forests.", "image": "assets/boards/board-10-golden-hour-eco-gate.jpg", "boardImage": "assets/boards/board-17-together-greener-tomorrow.jpg", "gallery": ["assets/boards/board-10-golden-hour-eco-gate.jpg", "assets/boards/board-17-together-greener-tomorrow.jpg", "assets/crops/lakeside-bamboo-shell-pavilion.jpg", "assets/boards/board-02-pavilion-concept-board.jpg"], "tags": ["Land & Ecology", "Eco-Gate", "Arrival Canopy", "Regenerative Farm", "MAT-001", "CMP-004", "NCR"], "driveSource": "Golden Hour Bamboo Eco-Gate.png", "chapters": [{"code": "01 — SITE", "text": "Agricultural estate planned around mature tree lines, swales, and solar orientation."}, {"code": "02 — IDEA", "text": "Sculptural twin-arch bamboo arrival portal transitioning visitors into a living sanctuary."}, {"code": "03 — MATERIAL", "text": "Treated bamboo arches, carved stone piers, timber gates, and breathable shingle roofs."}, {"code": "04 — DESIGN", "text": "Filigree bamboo latticework casting dappled golden-hour light across the threshold."}, {"code": "05 — BUILD", "text": "Craft-led bamboo joinery elevated on dressed masonry plinths."}, {"code": "06 — IMPACT", "text": "Restores native biodiversity, rainwater percolation, and low-carbon rural craft."}]}, {"id": "GW-PORT-005", "title": "Panchvati Eco Farms", "location": "Faridabad · Haryana", "category": "land", "type": "Ecological Development · Masterplan", "status": "Work in Progress", "story": "Eight one-acre forest-home parcels uniting swale water harvesting, compressed earth blocks, and permaculture food forests.", "image": "assets/images/panchvati_farms.jpg", "boardImage": "assets/boards/ui-01-green-mobile-ux-board.jpg", "gallery": ["assets/images/panchvati_farms.jpg", "assets/images/kudremukh_forest.jpg", "assets/boards/ui-01-green-mobile-ux-board.jpg"], "tags": ["Land & Ecology", "Permaculture", "Food Forest", "CSEB Earth", "Watershed", "SIT-207", "Haryana"], "driveSource": "ChatGPT Image Oct 1, 2026, 01_51_23 AM.png", "chapters": [{"code": "01 — SITE", "text": "Degraded agricultural parcel bordering the Aravalli foothills in Faridabad."}, {"code": "02 — IDEA", "text": "Swale-and-bund rainwater harvesting paired with clustered earth-and-bamboo homesteads."}, {"code": "03 — MATERIAL", "text": "Compressed stabilized earth blocks (CSEB) pressed from site-excavated soil."}, {"code": "04 — DESIGN", "text": "Passive solar courtyard homes with deep verandas and ventilated natural roofs."}, {"code": "05 — BUILD", "text": "Tracked live via Green OS field updates, plantation zone mapping, and CRED metrics."}, {"code": "06 — IMPACT", "text": "Ongoing groundwater recharge and multi-strata native plantation restoration."}]}, {"id": "GW-PORT-006", "title": "Green Learning & Community Pavilion", "location": "Manav Rachna · Campus Grove", "category": "bamboo", "type": "Educational Architecture · Bamboo", "status": "Site Progress", "story": "Open-air multi-bay bamboo learning hall dissolving the boundary between studio classroom, brick amphitheatre, and grove.", "image": "assets/images/green_learning.jpg", "boardImage": "assets/boards/board-16-bamboo-pavilion-showcase.jpg", "gallery": ["assets/images/green_learning.jpg", "assets/boards/board-16-bamboo-pavilion-showcase.jpg", "assets/boards/board-07-designing-greener-tomorrow.jpg"], "tags": ["Bamboo", "Education", "BioArchitects", "Open-Air Studio", "Brick Plinth", "MAT-001", "Campus"], "driveSource": "The Green Planner_ Bamboo Pavilion Showcase.png", "chapters": [{"code": "01 — SITE", "text": "Shaded campus lawn framed by mature eucalyptus and native trees."}, {"code": "02 — IDEA", "text": "Wall-less undulating bamboo canopy welcoming 60+ learners in passive natural comfort."}, {"code": "03 — MATERIAL", "text": "Bundled bamboo columns on stepped red-brick pedestals with shingle roofscapes."}, {"code": "04 — DESIGN", "text": "Scalloped perimeter arches drawing diffused daylight and cross-breezes across the floor."}, {"code": "05 — BUILD", "text": "Hands-on collaborative construction showcasing exposed bamboo rib geometry."}, {"code": "06 — IMPACT", "text": "Living pedagogical model for BioArchitects students and community workshops."}]}, {"id": "GW-PORT-007", "title": "Geodesic Bamboo Spaceframe & Craft", "location": "Green Making · Field Practice", "category": "materials", "type": "Structural Engineering · Detail & Craft", "status": "Built Prototype", "story": "Precision steel-node bamboo spaceframes paired with translucent tensile membranes, woven triangular infills, and terrazzo craft.", "image": "assets/crops/bamboo-geodesic-spaceframe.jpg", "boardImage": "assets/boards/board-09-from-design-to-detail.jpg", "gallery": ["assets/crops/bamboo-geodesic-spaceframe.jpg", "assets/crops/bamboo-steel-hub-node.jpg", "assets/crops/bamboo-craft-site-team.jpg", "assets/boards/board-09-from-design-to-detail.jpg", "assets/boards/board-12-natural-materials-possibilities.jpg", "assets/boards/board-08-engineering-greener-tomorrow.jpg"], "tags": ["Materials & Craft", "Spaceframe", "Steel Hub Node", "Tensile Hybrid", "CMP-008", "ISO-22156", "Engineering"], "driveSource": "From Design to Detail.png", "chapters": [{"code": "01 — SITE", "text": "Elevated terrace pavilion overlooking tropical canopy foliage."}, {"code": "02 — IDEA", "text": "Alternating woven bamboo triangles and translucent skylights for glowing daylight."}, {"code": "03 — MATERIAL", "text": "Graded structural bamboo culms pinned to custom multi-way steel hub connectors."}, {"code": "04 — DESIGN", "text": "Triangulated diagrid shell achieving long clear spans with minimal structural weight."}, {"code": "05 — BUILD", "text": "Artisans and engineers laying patterned terracotta-and-terrazzo flooring on site."}, {"code": "06 — IMPACT", "text": "Repeatable modular kit-of-parts bridging traditional craft and modern structural codes."}]}, {"id": "GW-PORT-008", "title": "Waterside Shell & Joinery Studies", "location": "Green Thinktank · Material R&D", "category": "research", "type": "Natural Building Systems · R&D", "status": "Ongoing Research", "story": "Full-scale studies in bamboo shingle skinning, curved timber decks, and organic shoreline pavilions.", "image": "assets/crops/lakeside-bamboo-shell-pavilion.jpg", "boardImage": "assets/boards/board-04-beauty-in-details.jpg", "gallery": ["assets/crops/lakeside-bamboo-shell-pavilion.jpg", "assets/crops/bamboo-thatch-rib-soffit.jpg", "assets/boards/board-04-beauty-in-details.jpg", "assets/boards/board-02-pavilion-concept-board.jpg", "assets/images/earth_life.jpg"], "tags": ["Research & Platform", "Bamboo Shingles", "Joinery", "Waterfront", "SIT-209", "LCA Carbon", "Thinktank"], "driveSource": "Bamboo Pavilion_ Beauty in Details.png", "chapters": [{"code": "01 — SITE", "text": "Water-adjacent setting (SIT-209) testing humidity, splash-back, and solar durability."}, {"code": "02 — IDEA", "text": "Low-slung organic shell hugging the shoreline on a circular timber deck."}, {"code": "03 — MATERIAL", "text": "Overlapping split-bamboo roof shingles, bundled primary ribs, and lime-earth finishes."}, {"code": "04 — DESIGN", "text": "Double-curved shell geometry shedding monsoon rain while framing low water views."}, {"code": "05 — BUILD", "text": "1:1 joinery mockups documenting thermal lag, moisture protection, and assembly time."}, {"code": "06 — IMPACT", "text": "Feeds verified A1–A3 embodied-carbon factors directly into the Green OS supply chain."}]}], "media": [{"id": "MED-001", "title": "Bamboo Architecture: Nature in Form", "driveFile": "Bamboo Architecture_ Nature in Form.png", "driveId": "1yB65Iwfyav-XD28CeLcvtxmfiFVne8Tv", "src": "assets/boards/board-01-bamboo-nature-in-form.jpg", "cropSrc": "assets/crops/rashtrapati-viewing-deck.jpg", "category": "architecture", "assetType": "editorial-board", "projectRef": "GW-PORT-002", "placement": "Portfolio · Rashtrapati Udyan", "tags": ["Architecture", "Bamboo Pavilions", "Viewing Deck", "Gazebo", "Machan", "Dehradun", "MAT-001"], "caption": "Rashtrapati Udyan Dehradun: Yoga Pavilion, Viewing Deck, Gazebo, and Machan structural typologies."}, {"id": "MED-002", "title": "Bamboo Pavilion Architectural Concept Board", "driveFile": "Bamboo Pavilion Architectural Concept Board.png", "driveId": "1F8PgYofRABaZG5rUb_qjdC1m07BP-kVW", "src": "assets/boards/board-02-pavilion-concept-board.jpg", "cropSrc": "assets/crops/lakeside-bamboo-shell-pavilion.jpg", "category": "research", "assetType": "editorial-board", "projectRef": "GW-PORT-008", "placement": "Portfolio · Waterside Shell Study", "tags": ["Concept Study", "Organic Shell", "Bamboo Shingles", "Waterfront", "SIT-209", "Sketch to Form"], "caption": "Where material becomes form — lakeside bamboo shell concept visualization and elevation sketch."}, {"id": "MED-003", "title": "Bamboo Pavilion: A Vision Taking Shape", "driveFile": "Bamboo Pavilion_ A Vision Taking Shape.png", "driveId": "1AXaZU0ACH7kHiutvTj6RoS6mC3PgTg9T", "src": "assets/boards/board-03-vision-taking-shape.jpg", "category": "bamboo", "assetType": "editorial-board", "projectRef": "GW-PORT-003", "placement": "Build · Construction Progress", "tags": ["Bamboo", "Gridshell Lattice", "Site Construction", "Design to Execution", "CMP-013"], "caption": "02 / Our Approach — Full-scale bamboo gridshell lattice under active site erection."}, {"id": "MED-004", "title": "Bamboo Pavilion: Beauty in Details", "driveFile": "Bamboo Pavilion_ Beauty in Details.png", "driveId": "173CInfOZ-TFfWQIVZ_ZRO6Zp8TbtehiI", "src": "assets/boards/board-04-beauty-in-details.jpg", "category": "materials", "assetType": "editorial-board", "projectRef": "GW-PORT-008", "placement": "Materials & Craft · Joinery Details", "tags": ["Materials & Craft", "Joinery", "Roof Shingles", "Interior Arch", "CMP-008", "SIT-209"], "caption": "05 / Craft & Detail — Waterfront pavilion view, interior arch soffit, culm base cluster, and shingle texture."}, {"id": "MED-005", "title": "DUNES Camel Shelter Pavilion Poster", "driveFile": "DUNES Camel Shelter Pavilion Poster.png", "driveId": "1kBJWyYwvfQLLZIfexPgPZnCz8-mHlcmX", "src": "assets/boards/board-05-dunes-camel-shelter-poster.jpg", "cropSrc": "assets/crops/dunes-camel-vault-interior.jpg", "category": "bamboo", "assetType": "editorial-board", "projectRef": "GW-PORT-003", "placement": "Portfolio · DUNES Camel Shelter", "tags": ["Bamboo", "DUNES", "Camel Shelter", "8000 sq.ft", "Stone Plinth", "CMP-003", "Dharampur"], "caption": "Featured Project: DUNES Camel Shelter Pavilion at Jiva Maitri Dham, Dharampur (~8,000 sq.ft roof area)."}, {"id": "MED-006", "title": "Dunes Bamboo Pavilion Editorial Slide", "driveFile": "Dunes Bamboo Pavilion Editorial Slide.png", "driveId": "1p5-G-kH-jfhSB3YCDXfmk5AGf8DPv56c", "src": "assets/boards/board-06-dunes-editorial-slide.jpg", "cropSrc": "assets/crops/dunes-stone-plinth-joinery.jpg", "category": "bamboo", "assetType": "editorial-board", "projectRef": "GW-PORT-003", "placement": "Portfolio · DUNES Site Detail", "tags": ["Bamboo", "DUNES", "Animal Welfare", "Site Execution", "Masonry Drum", "Gujarat"], "caption": "DUNES editorial board highlighting live masonry pedestal construction and exterior landscape elevation."}, {"id": "MED-007", "title": "Designing a Greener Tomorrow", "driveFile": "Designing a Greener Tomorrow.png", "driveId": "1udyJI2-8a3ibrs77N9ysxa5ZdR8jzank", "src": "assets/boards/board-07-designing-greener-tomorrow.jpg", "category": "architecture", "assetType": "editorial-board", "projectRef": "GW-PORT-006", "placement": "Philosophy · People, Places, Planet", "tags": ["Architecture", "Regenerative Landscapes", "Brick Plinth", "Community Pavilion", "MAT-001"], "caption": "People | Places | Planet — Multi-arch bamboo community pavilion set on a stepped brick plinth."}, {"id": "MED-008", "title": "Engineering a Greener Tomorrow", "driveFile": "Engineering a Greener Tomorrow.png", "driveId": "1PHWLOcVHQURB8WvXndTGfsrb96ymWSam", "src": "assets/boards/board-08-engineering-greener-tomorrow.jpg", "category": "materials", "assetType": "editorial-board", "projectRef": "GW-PORT-007", "placement": "Build · Structural Engineering", "tags": ["Structural Engineering", "FEM Analysis", "Scaffolding", "ISO-22156", "CMP-013"], "caption": "07 / Engineering With Nature — From natural culm and structural calculation to built space."}, {"id": "MED-009", "title": "From Design to Detail", "driveFile": "From Design to Detail.png", "driveId": "1kESot4AvjUXX1_E89ZF-0f4VpQxDwR-s", "src": "assets/boards/board-09-from-design-to-detail.jpg", "cropSrc": "assets/crops/bamboo-geodesic-spaceframe.jpg", "category": "materials", "assetType": "editorial-board", "projectRef": "GW-PORT-007", "placement": "Build · Architecture & Execution", "tags": ["Materials & Craft", "Spaceframe", "Site Craft", "Terrazzo", "Design to Site"], "caption": "06 / Project Practice — Triangulated bamboo-membrane canopy and on-site floor craft execution."}, {"id": "MED-010", "title": "Golden Hour Bamboo Eco-Gate", "driveFile": "Golden Hour Bamboo Eco-Gate.png", "driveId": "1M5Ch0ol6kjCDlHzsjeah5IuQ7tNys-wl", "src": "assets/boards/board-10-golden-hour-eco-gate.jpg", "category": "land", "assetType": "photograph", "projectRef": "GW-PORT-004", "placement": "Portfolio · Vedic Farm Eco-Gate", "tags": ["Land & Ecology", "Eco-Gate", "Arrival Architecture", "Bamboo Arch", "Stone Piers"], "caption": "Full-bleed architectural render of the twin-arch bamboo Eco-Gate bathed in golden-hour light."}, {"id": "MED-011", "title": "Green Built Environments Pavilion", "driveFile": "Green Built Environments Pavilion.png", "driveId": "1r8Fmn0wnHzW2IuzsENSM5TW5gNZHhNbB", "src": "assets/boards/board-11-green-built-environments.jpg", "cropSrc": "assets/crops/atmavan-pool-pavilion.jpg", "category": "architecture", "assetType": "editorial-board", "projectRef": "GW-PORT-001", "placement": "Hero & Atma-Van Showcase", "tags": ["Architecture", "Land -> Plan -> Build -> Sustain", "Hillside Pavilion", "Atma-Van"], "caption": "Designing the relationship between land, buildings, and life — hillside bamboo canopy pavilion."}, {"id": "MED-012", "title": "Natural Materials, Real Possibilities", "driveFile": "Natural Materials, Real Possibilities.png", "driveId": "1WoueRLGKLRnrxlWCMv095qA-07XBY-cg", "src": "assets/boards/board-12-natural-materials-possibilities.jpg", "cropSrc": "assets/crops/bamboo-steel-hub-node.jpg", "category": "materials", "assetType": "editorial-board", "projectRef": "GW-PORT-007", "placement": "Materials · Steel Hub & Weave", "tags": ["Materials & Craft", "Steel Node", "Low Carbon", "Climate Responsive", "CMP-008"], "caption": "08 / Impact & Possibilities — Engineered multi-culm steel hub joint, woven matting, and site craft."}, {"id": "MED-013", "title": "Natural Solutions for a Greener Tomorrow", "driveFile": "Natural Solutions for a Greener Tomorrow.png", "driveId": "1ss1rAgxKA0aTCqEEQIqNFztA8kMMjib5", "src": "assets/boards/board-13-natural-solutions-machan.jpg", "category": "architecture", "assetType": "editorial-board", "projectRef": "GW-PORT-002", "placement": "Portfolio · Elevated Orchard Pavilion", "tags": ["Architecture", "Viewing Deck", "Elevated Pavilion", "Orchard", "MAT-001"], "caption": "Elevated circular bamboo viewing deck rising above an orchard canopy at sunset."}, {"id": "MED-014", "title": "Our Vision: Designing in Harmony with Nature", "driveFile": "Our Vision_ Designing in Harmony with Nature.png", "driveId": "1JV7m6hAFTILBxzNmy6nDiGPVezYTo5oS", "src": "assets/boards/board-14-our-vision-harmony.jpg", "category": "architecture", "assetType": "editorial-board", "projectRef": "GW-PORT-001", "placement": "Plan · Ecological Philosophy", "tags": ["Philosophy", "Wellness", "Yogashala", "Site Responsive", "Living Systems"], "caption": "Our Vision — Morning meditation beneath soaring bamboo arches overlooking misty forested hills."}, {"id": "MED-015", "title": "Sunlit Bamboo Pavilion in a Tropical Landscape", "driveFile": "Sunlit Bamboo Pavilion in a Tropical Landscape.png", "driveId": "1QLpTCQXwuTDj7VCl39NgmkxbGz0y0eId", "src": "assets/boards/board-15-sunlit-bamboo-pavilion.jpg", "category": "bamboo", "assetType": "photograph", "projectRef": "GW-PORT-003", "placement": "Portfolio · DUNES Exterior Hero", "tags": ["Bamboo", "DUNES", "Stone Plinth", "Earth Block Wall", "Full-Bleed Photo"], "caption": "Full-bleed architectural photograph of the undulating bamboo roof and river-stone plinth drums."}, {"id": "MED-016", "title": "The Green Planner: Bamboo Pavilion Showcase", "driveFile": "The Green Planner_ Bamboo Pavilion Showcase.png", "driveId": "1Rli4PSdhaNvI1IM1YSfPCDIAIQImWtCy", "src": "assets/boards/board-16-bamboo-pavilion-showcase.jpg", "cropSrc": "assets/crops/elevated-orchard-machan.jpg", "category": "bamboo", "assetType": "editorial-board", "projectRef": "GW-PORT-006", "placement": "Portfolio · Campus & Garden Pavilions", "tags": ["Bamboo", "Site Progress", "Spaceframes", "Elevated Garden Pavilion", "MAT-001"], "caption": "Our Expertise — Multi-bay bamboo pavilion site progress paired with the elevated garden pavilion."}, {"id": "MED-017", "title": "Together for a Greener Tomorrow", "driveFile": "Together for a Greener Tomorrow.png", "driveId": "1ezVDIMgT8mOTHN07y0qHHYtJOajVMPg5", "src": "assets/boards/board-17-together-greener-tomorrow.jpg", "category": "land", "assetType": "editorial-board", "projectRef": "GW-PORT-004", "placement": "Contact · Start Something Green", "tags": ["Land & Ecology", "Eco-Gate", "Regenerative Design", "Communities", "Low Carbon"], "caption": "09 / Next Steps — Together for a Greener Tomorrow: regenerative design, natural materials, and community."}, {"id": "MED-018", "title": "GREEN Mobile OS — Field & CRED UX Board", "driveFile": "ChatGPT Image Oct 1, 2026, 01_51_23 AM.png", "driveId": "1mbIBmoPZgB9x7eTDPTpJURXQbbNHxU3U", "src": "assets/boards/ui-01-green-mobile-ux-board.jpg", "category": "research", "assetType": "platform-ui", "projectRef": "GW-PORT-005", "placement": "Workspace · Mobile Field OS", "tags": ["Green OS", "Mobile App", "CRED Impact", "Panchvati", "Plan · Build · Ship · Carbon"], "caption": "13-screen mobile operating system board covering Panchvati site tasks, Green AI, and CRED carbon tracking."}, {"id": "MED-019", "title": "GREEN Teams — Collaborative Specialist Network", "driveFile": "ChatGPT Image Oct 1, 2026, 12_42_06 AM.png", "driveId": "1OC9IsIa3B4mBaAiRcATSl87Ze0YcC-D1", "src": "assets/boards/ui-02-green-teams-network.jpg", "cropSrc": "assets/crops/people-bamboo-studio-team.jpg", "category": "research", "assetType": "platform-ui", "projectRef": "GW-PORT-001", "placement": "People & Workspace · Teams Directory", "tags": ["Green OS", "People & Teams", "Consultants", "Green Fellows", "Task Force"], "caption": "Multidisciplinary specialist directory connecting bamboo engineers, terrain labs, and carbon collectives."}, {"id": "MED-020", "title": "GREEN Careers — Build What's Next", "driveFile": "ChatGPT Image Oct 1, 2026, 12_42_17 AM.png", "driveId": "12woeeFQdmvRwlc6zQpe941qDF_xTiOGf", "src": "assets/boards/ui-03-green-careers-tracks.jpg", "category": "research", "assetType": "platform-ui", "projectRef": "GW-PORT-006", "placement": "People · BioArchitects & Tracks", "tags": ["Green OS", "Careers", "BioArchitects", "Design · Build · Measure · Make"], "caption": "Careers & Green Learning portal spanning Design, Build, Measure, Make, Digital, and Explore tracks."}, {"id": "MED-021", "title": "GREEN Universe — Carbon & Portfolio Dashboard", "driveFile": "ChatGPT Image Oct 1, 2026, 12_42_25 AM.png", "driveId": "1T5u5U40raTJ00tQxBZihe_Xhn_C_87qU", "src": "assets/boards/ui-04-green-universe-dashboard.jpg", "category": "research", "assetType": "platform-ui", "projectRef": "GW-PORT-001", "placement": "Workspace · Executive Overview", "tags": ["Green OS", "Carbon Overview", "tCO2e", "Active Projects", "AI Assistant"], "caption": "Integrated Green Planner home dashboard tracking active projects, materials, and tCO2e impact."}, {"id": "MED-022", "title": "GREEN SHIP — AEC Material & Product Marketplace", "driveFile": "ChatGPT Image Oct 1, 2026, 12_42_37 AM.png", "driveId": "18mIy-Y9Fi69PdhCb5LAHR7vFhyqwm4n4", "src": "assets/boards/ui-05-ship-material-marketplace.jpg", "cropSrc": "assets/crops/material-balcooa-poles.jpg", "category": "materials", "assetType": "platform-ui", "projectRef": "GW-PORT-007", "placement": "Workspace · SHIP Material Exchange", "tags": ["Green OS", "SHIP Marketplace", "Balcooa Poles", "RFQ & Quotes", "Supply Chain", "MAT-001"], "caption": "SHIP supply-chain marketplace for boron-treated Balcooa poles, bamboo weave panels, and thatch."}, {"id": "MED-023", "title": "GREEN BUILD — 3D BIM & IFC Realisation", "driveFile": "ChatGPT Image Oct 1, 2026, 12_42_41 AM.png", "driveId": "1VyqdkU9_G2QEDtY-hNP97wRP_FUecJUk", "src": "assets/boards/ui-06-build-3d-bim-atmavan.jpg", "category": "research", "assetType": "platform-ui", "projectRef": "GW-PORT-001", "placement": "Workspace · BUILD 3D & IFC", "tags": ["Green OS", "BUILD", "OpenBIM IFC4", "Atma-Van", "BOQ & Carbon"], "caption": "Design-to-Realisation BIM workspace linking Atma-Van 3D views, IFC4 models, drawings, and material specs."}, {"id": "MED-024", "title": "GREEN PLANNER — Site & Brief Workspace", "driveFile": "ChatGPT Image Oct 1, 2026, 12_42_43 AM.png", "driveId": "1F4JPVUxWxFUBy5jRtgbqEyhSjw2d0k9K", "src": "assets/boards/ui-07-planner-project-atmavan.jpg", "category": "research", "assetType": "platform-ui", "projectRef": "GW-PORT-001", "placement": "Workspace · PLANNER GIS & Brief", "tags": ["Green OS", "PLANNER", "GIS Parcel", "Tuem Goa", "Concept Explorations"], "caption": "Project planning workspace mapping Atma-Van's 2.4 ha river-edge parcel, brief, and concept explorations."}, {"id": "MED-025", "title": "GREEN Portal — Collaborative Ecosystem Landing", "driveFile": "ChatGPT Image Oct 1, 2026, 12_42_46 AM.png", "driveId": "1t6QmLFaUiwnvhhVI6O9KQob2oT8O-wVQ", "src": "assets/boards/ui-08-green-home-ecosystem.jpg", "category": "research", "assetType": "platform-ui", "projectRef": "GW-PORT-001", "placement": "Workspace · Portal Concept", "tags": ["Green OS", "Ecosystem Portal", "Explore · Plan · Build · Source", "Atma-Van"], "caption": "Unified Green Universe portal connecting Places, Projects, Materials, Products, People, and Knowledge."}]};
+    let activeProjectFilter = "all";
+    let activeArchiveType = "all";
+    let activeTagFilter = null;
 
     const grid = document.getElementById("project-grid");
+    const archiveGrid = document.getElementById("archive-grid");
     const dialog = document.getElementById("project-story-dialog");
+    const lightbox = document.getElementById("board-lightbox-dialog");
 
-    function renderProjects(filter = "all") {
+    function applySlots(slots) {
+      if (!slots) return;
+      document.querySelectorAll("[data-cms-slot]").forEach(img => {
+        const key = img.getAttribute("data-cms-slot");
+        if (slots[key]) img.src = slots[key];
+      });
+    }
+
+    function renderProjects(filter = activeProjectFilter) {
+      activeProjectFilter = filter;
+      const projects = cmsState.projects || [];
       const filtered = projects.filter(p => filter === "all" || p.category === filter);
       grid.innerHTML = filtered.map((p, idx) => {
         const spanClass = (idx % 3 === 1) ? "md:col-span-8 md:col-start-3" : "md:col-span-6";
+        const tagsHtml = (p.tags || []).slice(0, 5).map(t =>
+          `<span class="px-2 py-0.5 bg-light-surface-container text-light-on-surface-variant font-label text-[11px] uppercase tracking-wider">${t}</span>`
+        ).join("");
+        const galleryCount = (p.gallery || []).length;
         return `
           <article class="${spanClass} group cursor-pointer flex flex-col" data-project-id="${p.id}" tabindex="0" role="button" aria-label="Open case study for ${p.title}">
-            <div class="overflow-hidden bg-light-surface-container aspect-[4/3]">
-              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+            <div class="relative overflow-hidden bg-light-surface-container aspect-[4/3]">
+              <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+              ${galleryCount > 1 ? `<span class="absolute bottom-3 right-3 px-2.5 py-1 bg-light-primary/85 text-light-on-primary font-label text-[11px] uppercase tracking-wider">${galleryCount} Views</span>` : ""}
             </div>
-            <div class="py-5 border-b border-light-outline-variant flex flex-col gap-2">
+            <div class="py-5 border-b border-light-outline-variant flex flex-col gap-2.5">
               <div class="flex items-center justify-between gap-3">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">${p.type}</span>
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">${p.location}</span>
               </div>
               <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface group-hover:text-light-tertiary transition-colors duration-state-change">${p.title}</h3>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${p.story}</p>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">${tagsHtml}</div>
               <div class="pt-1 flex items-center justify-between">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">${p.id} · ${p.href ? "View Portfolio ↗" : "Read Story ↗"}</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-primary">${p.id} · Read Story &amp; Boards ↗</span>
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">${p.status}</span>
               </div>
             </div>
@@ -632,14 +617,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }).join("");
 
       grid.querySelectorAll("[data-project-id]").forEach(card => {
-        const proj = projects.find(item => item.id === card.dataset.projectId);
-        const open = () => {
-          if (proj && proj.href) {
-            window.location.href = proj.href;
-          } else {
-            openProjectStory(card.dataset.projectId);
-          }
-        };
+        const open = () => openProjectStory(card.dataset.projectId);
         card.addEventListener("click", open);
         card.addEventListener("keydown", e => {
           if (e.key === "Enter" || e.key === " ") {
@@ -651,7 +629,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function openProjectStory(id) {
-      const p = projects.find(item => item.id === id);
+      const p = (cmsState.projects || []).find(item => item.id === id);
       if (!p) return;
       document.getElementById("story-code").textContent = p.id;
       document.getElementById("story-footer-code").textContent = `${p.id} · 6-Stage Ecological Case Study`;
@@ -659,10 +637,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById("story-title").textContent = p.title;
       document.getElementById("story-meta").textContent = `${p.type} · ${p.location}`;
       const img = document.getElementById("story-image");
-      img.src = p.image;
+      const gallery = (p.gallery && p.gallery.length) ? p.gallery : [p.image];
+      img.src = gallery[0];
       img.alt = p.title;
+
+      const galEl = document.getElementById("story-gallery");
+      if (gallery.length > 1) {
+        galEl.hidden = false;
+        galEl.innerHTML = gallery.map((gSrc, i) => `
+          <button type="button" data-gal-src="${gSrc}" class="story-thumb shrink-0 w-24 h-16 overflow-hidden border-2 ${i === 0 ? 'border-light-primary' : 'border-light-outline-variant opacity-75 hover:opacity-100'} transition-all">
+            <img src="${gSrc}" alt="${p.title} view ${i + 1}" class="w-full h-full object-cover">
+          </button>
+        `).join("");
+        galEl.querySelectorAll(".story-thumb").forEach(btn => {
+          btn.addEventListener("click", () => {
+            img.src = btn.dataset.galSrc;
+            galEl.querySelectorAll(".story-thumb").forEach(b => {
+              b.classList.remove("border-light-primary");
+              b.classList.add("border-light-outline-variant", "opacity-75");
+            });
+            btn.classList.add("border-light-primary");
+            btn.classList.remove("border-light-outline-variant", "opacity-75");
+          });
+        });
+      } else {
+        galEl.hidden = true;
+        galEl.innerHTML = "";
+      }
+
+      document.getElementById("story-tags").innerHTML = (p.tags || []).map(t =>
+        `<span class="px-2.5 py-0.5 bg-light-surface-container text-light-on-surface-variant font-label text-[11px] uppercase tracking-wider">${t}</span>`
+      ).join("");
+
       document.getElementById("story-lead").textContent = p.story;
-      document.getElementById("story-chapters").innerHTML = p.chapters.map(ch => `
+      document.getElementById("story-chapters").innerHTML = (p.chapters || []).map(ch => `
         <div class="flex flex-col gap-1.5">
           <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-tertiary">${ch.code}</span>
           <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">${ch.text}</p>
@@ -671,9 +679,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       dialog.showModal();
     }
 
+    function renderArchive() {
+      const media = cmsState.media || [];
+      const filtered = media.filter(m => {
+        const matchType = activeArchiveType === "all" || m.assetType === activeArchiveType;
+        const matchTag = !activeTagFilter || (m.tags || []).some(t => t.toLowerCase() === activeTagFilter.toLowerCase());
+        return matchType && matchTag;
+      });
+
+      const tagPill = document.getElementById("active-tag-pill");
+      if (activeTagFilter) {
+        tagPill.hidden = false;
+        document.getElementById("active-tag-label").textContent = `Tag: ${activeTagFilter} (${filtered.length})`;
+      } else {
+        tagPill.hidden = true;
+      }
+
+      archiveGrid.innerHTML = filtered.map(m => {
+        const tagsHtml = (m.tags || []).map(t =>
+          `<button type="button" data-tag-chip="${t}" class="tag-filter-btn px-2 py-0.5 bg-light-surface-container hover:bg-light-primary hover:text-light-on-primary text-light-on-surface-variant font-label text-[10px] uppercase tracking-wider transition-colors">${t}</button>`
+        ).join("");
+        return `
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between group">
+            <div>
+              <div class="relative overflow-hidden aspect-[16/9] bg-light-surface-container cursor-pointer" data-open-media="${m.id}">
+                <img src="${m.src}" alt="${m.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-light-primary/85 text-light-on-primary font-label text-[10px] uppercase tracking-wider">${m.id}</span>
+              </div>
+              <div class="p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-[11px] uppercase text-light-tertiary">${m.placement}</span>
+                  ${m.projectRef ? `<button type="button" data-jump-project="${m.projectRef}" class="font-label text-[11px] uppercase text-light-primary hover:underline">${m.projectRef} ↗</button>` : ""}
+                </div>
+                <h3 class="font-headline text-title-lg text-light-on-surface cursor-pointer hover:text-light-tertiary" data-open-media="${m.id}">${m.title}</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">${m.caption}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-2 border-t border-light-outline-variant/60 flex flex-wrap gap-1.5">
+              ${tagsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      archiveGrid.querySelectorAll("[data-open-media]").forEach(el => {
+        el.addEventListener("click", () => openMediaLightbox(el.getAttribute("data-open-media")));
+      });
+      archiveGrid.querySelectorAll("[data-jump-project]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          openProjectStory(btn.getAttribute("data-jump-project"));
+        });
+      });
+      archiveGrid.querySelectorAll(".tag-filter-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          activeTagFilter = btn.getAttribute("data-tag-chip");
+          renderArchive();
+        });
+      });
+    }
+
+    function openMediaLightbox(mediaId) {
+      const m = (cmsState.media || []).find(item => item.id === mediaId);
+      if (!m) return;
+      document.getElementById("lightbox-id").textContent = `${m.id} · ${m.assetType.replace("-", " ")}`;
+      document.getElementById("lightbox-placement").textContent = m.placement;
+      document.getElementById("lightbox-title").textContent = m.title;
+      const img = document.getElementById("lightbox-image");
+      img.src = m.src;
+      img.alt = m.title;
+      document.getElementById("lightbox-caption").textContent = m.caption;
+      document.getElementById("lightbox-tags").innerHTML = (m.tags || []).map(t =>
+        `<span class="px-2.5 py-0.5 bg-light-surface-container text-light-on-surface-variant font-label text-[11px] uppercase tracking-wider">${t}</span>`
+      ).join("");
+      document.getElementById("lightbox-cms-link").href = `cms/#${m.id}`;
+      lightbox.showModal();
+    }
+
     document.getElementById("close-story-btn").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", e => {
-      if (e.target === dialog) dialog.close();
+    dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+
+    document.getElementById("close-lightbox-btn").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
+
+    document.getElementById("clear-tag-filter").addEventListener("click", () => {
+      activeTagFilter = null;
+      renderArchive();
     });
 
     document.querySelectorAll(".filter-chip").forEach(btn => {
@@ -690,6 +782,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     });
 
+    document.querySelectorAll(".archive-type-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".archive-type-chip").forEach(b => {
+          b.setAttribute("aria-pressed", "false");
+          b.classList.remove("bg-light-primary", "text-light-on-primary", "border-light-primary");
+          b.classList.add("bg-transparent", "text-light-on-surface", "border-light-outline-variant");
+        });
+        btn.setAttribute("aria-pressed", "true");
+        btn.classList.remove("bg-transparent", "text-light-on-surface", "border-light-outline-variant");
+        btn.classList.add("bg-light-primary", "text-light-on-primary", "border-light-primary");
+        activeArchiveType = btn.getAttribute("data-archive-type");
+        renderArchive();
+      });
+    });
+
     const mobileBtn = document.getElementById("mobile-menu-btn");
     const mobileNav = document.getElementById("mobile-nav");
     mobileBtn.addEventListener("click", () => {
@@ -699,7 +806,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       a.addEventListener("click", () => { mobileNav.hidden = true; });
     });
 
+    async function initCms() {
+      try {
+        const res = await fetch("data/cms.json", { cache: "no-cache" });
+        if (res.ok) cmsState = await res.json();
+      } catch (_) {}
+      try {
+        const draft = localStorage.getItem(CMS_STORAGE_KEY);
+        if (draft) cmsState = JSON.parse(draft);
+      } catch (_) {}
+      applySlots(cmsState.slots);
+      renderProjects(activeProjectFilter);
+      renderArchive();
+    }
+
+    applySlots(cmsState.slots);
     renderProjects();
+    renderArchive();
+    initCms();
   </script>
 
 

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Green OS · Media &amp; Tag CMS — The Green Planner</title>
+  <meta name="description" content="Content Management System for The Green Planner — manage 25 Google Drive images, ontology tags, portfolio case studies, and website section slots.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Crimson+Pro:400,400i,500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Commissioner:400,500,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3f1e8;
+      --surface: #fbfaf6;
+      --ink: #1d2921;
+      --forest: #173a2d;
+      --moss: #5c7055;
+      --sage: #bdc9ae;
+      --clay: #9e5f3d;
+      --line: #dcdad0;
+    }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Commissioner", system-ui, sans-serif;
+    }
+    .font-serif-editorial { font-family: "Crimson Pro", Georgia, serif; }
+    .font-mono-code { font-family: "Source Code Pro", monospace; }
+    dialog::backdrop { background: rgba(16, 43, 33, 0.6); backdrop-filter: blur(3px); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-[#fbfaf6]/95 backdrop-blur border-b border-[#dcdad0]">
+    <div class="max-w-7xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="../" class="w-9 h-9 rounded-full border border-[#173a2d] flex items-center justify-center text-[#173a2d] hover:bg-[#173a2d] hover:text-white transition-colors" title="Back to thegreenplanner.in">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5C11 5 6 10 5 19c9-1 14-6 14-14Z"/><path d="M5 19c4-5 8-8 14-14"/></svg>
+        </a>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-mono-code text-xs uppercase tracking-widest font-semibold text-[#173a2d]">Green OS · Media &amp; Tag CMS</span>
+            <span id="draft-badge" hidden class="px-2 py-0.5 text-[10px] font-mono-code uppercase bg-amber-100 text-amber-900 border border-amber-300 rounded-full">Unsaved Local Draft</span>
+          </div>
+          <p class="text-xs text-[#5c655c]">Connected to <a id="drive-folder-link" href="https://drive.google.com/drive/folders/1EgGpUO5e5voodCUQd1XcJvYYX11VhwZL" target="_blank" rel="noopener" class="underline hover:text-[#173a2d]">Green Website (Google Drive)</a> &amp; <code>data/cms.json</code></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="../" class="px-3 py-1.5 text-xs font-mono-code uppercase border border-[#dcdad0] bg-white hover:border-[#173a2d] transition-colors">Landing Page ↗</a>
+        <a href="../workspace/" class="px-3 py-1.5 text-xs font-mono-code uppercase border border-[#dcdad0] bg-white hover:border-[#173a2d] transition-colors">Workspace ↗</a>
+        <button id="btn-reset-draft" type="button" class="px-3 py-1.5 text-xs font-mono-code uppercase border border-[#dcdad0] bg-white text-[#6e3b26] hover:border-[#6e3b26] transition-colors">Reset to Live</button>
+        <button id="btn-export-json" type="button" class="px-3 py-1.5 text-xs font-mono-code uppercase border border-[#173a2d] text-[#173a2d] bg-white hover:bg-[#eef2ea] transition-colors">Download cms.json</button>
+        <button id="btn-open-publish" type="button" class="px-3.5 py-1.5 text-xs font-mono-code uppercase bg-[#173a2d] text-white hover:bg-[#102b21] transition-colors">Publish to GitHub ↗</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Summary KPIs & View Switcher -->
+  <section class="bg-[#eae8dc] border-b border-[#dcdad0]">
+    <div class="max-w-7xl mx-auto px-5 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-[#fbfaf6] border border-[#dcdad0] px-4 py-2.5">
+          <span class="block font-mono-code text-[10px] uppercase text-[#667066]">Drive Assets</span>
+          <strong id="kpi-media-count" class="font-serif-editorial text-2xl text-[#173a2d]">25</strong>
+        </div>
+        <div class="bg-[#fbfaf6] border border-[#dcdad0] px-4 py-2.5">
+          <span class="block font-mono-code text-[10px] uppercase text-[#667066]">Portfolio Stories</span>
+          <strong id="kpi-project-count" class="font-serif-editorial text-2xl text-[#173a2d]">08</strong>
+        </div>
+        <div class="bg-[#fbfaf6] border border-[#dcdad0] px-4 py-2.5">
+          <span class="block font-mono-code text-[10px] uppercase text-[#667066]">Unique Tags</span>
+          <strong id="kpi-tag-count" class="font-serif-editorial text-2xl text-[#173a2d]">0</strong>
+        </div>
+        <div class="bg-[#fbfaf6] border border-[#dcdad0] px-4 py-2.5">
+          <span class="block font-mono-code text-[10px] uppercase text-[#667066]">Page Slots</span>
+          <strong id="kpi-slot-count" class="font-serif-editorial text-2xl text-[#173a2d]">13</strong>
+        </div>
+      </div>
+
+      <!-- CMS Primary Tabs -->
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="CMS management tabs">
+        <button type="button" data-cms-tab="media" aria-selected="true" class="cms-tab px-4 py-2 text-xs font-mono-code uppercase bg-[#173a2d] text-white border border-[#173a2d]">1. Media Library &amp; Tags (25)</button>
+        <button type="button" data-cms-tab="projects" aria-selected="false" class="cms-tab px-4 py-2 text-xs font-mono-code uppercase bg-[#fbfaf6] text-[#1d2921] border border-[#dcdad0] hover:border-[#173a2d]">2. Portfolio Case Studies (8)</button>
+        <button type="button" data-cms-tab="slots" aria-selected="false" class="cms-tab px-4 py-2 text-xs font-mono-code uppercase bg-[#fbfaf6] text-[#1d2921] border border-[#dcdad0] hover:border-[#173a2d]">3. Website Image Slots (13)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status Toast -->
+  <div id="cms-toast" hidden class="fixed bottom-5 right-5 z-50 px-4 py-3 bg-[#173a2d] text-white text-xs font-mono-code uppercase tracking-wider shadow-lg border border-[#bdc9ae]"></div>
+
+  <main class="max-w-7xl mx-auto w-full px-5 py-8 flex-1">
+
+    <!-- TAB 1: MEDIA LIBRARY & TAGS -->
+    <section id="tab-media" class="flex flex-col gap-6">
+      <div class="bg-[#fbfaf6] border border-[#dcdad0] p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3 flex-1">
+          <input id="media-search" type="search" placeholder="Search filename, title, tag (e.g. MAT-001, DUNES, Goa, Spaceframe)..." class="w-full md:w-80 text-sm bg-white border-[#dcdad0] focus:border-[#173a2d] focus:ring-[#173a2d]">
+          <select id="media-cat-filter" class="text-xs font-mono-code uppercase bg-white border-[#dcdad0] focus:border-[#173a2d] focus:ring-[#173a2d]">
+            <option value="all">All Disciplines</option>
+            <option value="architecture">Architecture</option>
+            <option value="bamboo">Bamboo</option>
+            <option value="land">Land &amp; Ecology</option>
+            <option value="materials">Materials &amp; Craft</option>
+            <option value="research">Research &amp; Platform</option>
+          </select>
+          <select id="media-type-filter" class="text-xs font-mono-code uppercase bg-white border-[#dcdad0] focus:border-[#173a2d] focus:ring-[#173a2d]">
+            <option value="all">All Asset Types</option>
+            <option value="editorial-board">Architectural Boards</option>
+            <option value="photograph">Full-Bleed Renders</option>
+            <option value="platform-ui">Green OS Screens</option>
+          </select>
+        </div>
+        <span id="media-result-count" class="font-mono-code text-xs uppercase text-[#5c655c]">Showing 25 assets</span>
+      </div>
+
+      <!-- Tag Cloud Quick Filter -->
+      <div id="tag-cloud" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <!-- Media Cards Grid -->
+      <div id="cms-media-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- TAB 2: PORTFOLIO CASE STUDIES -->
+    <section id="tab-projects" hidden class="flex flex-col gap-6">
+      <div class="bg-[#fbfaf6] border border-[#dcdad0] p-4 flex items-center justify-between gap-4">
+        <p class="text-sm text-[#4a534a]">Edit project cover images (choose from any Drive asset or clean crop), titles, status badges, and tags. Changes preview immediately on the live landing page &amp; workspace in your browser.</p>
+      </div>
+      <div id="cms-projects-list" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- TAB 3: WEBSITE SECTION SLOTS -->
+    <section id="tab-slots" hidden class="flex flex-col gap-6">
+      <div class="bg-[#fbfaf6] border border-[#dcdad0] p-4">
+        <p class="text-sm text-[#4a534a]">Assign which tagged Drive image or clean architectural crop powers each Hero, Capability, and Workspace Universe tile across <code>thegreenplanner.in</code> and <code>thegreenplanner.in/workspace/</code>.</p>
+      </div>
+      <div id="cms-slots-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- Publish to GitHub Pages Modal -->
+  <dialog id="publish-dialog" class="bg-[#fbfaf6] text-[#1d2921] border border-[#dcdad0] p-0 max-w-lg w-[94vw]">
+    <div class="px-6 py-4 border-b border-[#dcdad0] flex items-center justify-between">
+      <h2 class="font-mono-code text-xs uppercase tracking-widest font-semibold text-[#173a2d]">Commit &amp; Publish to GitHub Pages</h2>
+      <button type="button" id="close-publish-btn" class="text-sm px-2 py-1 border border-[#dcdad0] hover:bg-[#eae8dc]">✕</button>
+    </div>
+    <form id="publish-form" class="p-6 flex flex-col gap-4">
+      <p class="text-xs text-[#4a534a] leading-relaxed">
+        All edits are already saved in your browser for instant preview across <code>thegreenplanner.in</code>. To publish changes globally for all visitors, commit <code>data/cms.json</code> directly to <strong><code>TheGreenPlanner/thegreenplanner.in</code></strong> using a GitHub Personal Access Token (<code>contents:write</code> scope) — or click <strong>Download cms.json</strong> in the header.
+      </p>
+      <label class="flex flex-col gap-1 text-xs font-mono-code uppercase">
+        <span>Repository</span>
+        <input id="gh-repo" type="text" value="TheGreenPlanner/thegreenplanner.in" class="text-sm font-sans bg-white border-[#dcdad0]" required>
+      </label>
+      <label class="flex flex-col gap-1 text-xs font-mono-code uppercase">
+        <span>Commit Message</span>
+        <input id="gh-msg" type="text" value="Update media tags & portfolio assignments via Green OS CMS" class="text-sm font-sans bg-white border-[#dcdad0]" required>
+      </label>
+      <label class="flex flex-col gap-1 text-xs font-mono-code uppercase">
+        <span>GitHub Personal Access Token (never stored on server)</span>
+        <input id="gh-token" type="password" placeholder="ghp_... or github_pat_..." class="text-sm font-sans bg-white border-[#dcdad0]" required>
+      </label>
+      <div id="publish-status" hidden class="p-3 text-xs bg-[#eae8dc] border border-[#dcdad0]"></div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" id="cancel-publish-btn" class="px-4 py-2 text-xs font-mono-code uppercase border border-[#dcdad0] bg-white">Cancel</button>
+        <button type="submit" class="px-5 py-2 text-xs font-mono-code uppercase bg-[#173a2d] text-white hover:bg-[#102b21]">Commit to main ↗</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const CMS_STORAGE_KEY = "tgp_cms_catalog_v1";
+    let liveCatalog = null;
+    let catalog = null;
+    let activeTag = null;
+
+    const toastEl = document.getElementById("cms-toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { toastEl.hidden = true; }, 2800);
+    }
+
+    const relPath = (p) => p && !p.startsWith("http") && !p.startsWith("../") ? `../${p}` : p;
+
+    function allImageChoices() {
+      const choices = [];
+      const seen = new Set();
+      const push = (val, label) => {
+        if (!val || seen.has(val)) return;
+        seen.add(val);
+        choices.push({ val, label });
+      };
+      (catalog.media || []).forEach(m => {
+        if (m.cropSrc) push(m.cropSrc, `${m.id} Clean Crop · ${m.title}`);
+        push(m.src, `${m.id} Full Board · ${m.title}`);
+      });
+      [
+        ["assets/images/green_hero.jpg", "Hero · Sweeping Atma-Van Bamboo Canopy"],
+        ["assets/images/kudremukh_forest.jpg", "Land · Kudremukh Forest Watershed"],
+        ["assets/images/panchvati_farms.jpg", "Land · Panchvati Eco Farms Masterplan"],
+        ["assets/images/green_learning.jpg", "Crop · Manav Rachna Green Learning Pavilion"],
+        ["assets/images/earth_life.jpg", "Research · Natural Earth & Material Systems"],
+        ["assets/images/bamboo_craft.jpg", "Craft · Master Bamboo Joinery Inspection"],
+        ["assets/crops/rashtrapati-gazebo.jpg", "Crop · Rashtrapati Udyan Bamboo Gazebo"],
+        ["assets/crops/rashtrapati-machan.jpg", "Crop · Rashtrapati Udyan Forest Machan"],
+        ["assets/crops/product-bamboo-lounge-chair.jpg", "Crop · Crafted Bamboo Lounge Chair"],
+        ["assets/crops/bamboo-thatch-rib-soffit.jpg", "Crop · Woven Bamboo Rib Soffit"],
+        ["assets/crops/bamboo-craft-site-team.jpg", "Crop · Site Floor & Spaceframe Execution"]
+      ].forEach(([v, l]) => push(v, l));
+      return choices;
+    }
+
+    function saveDraft(notice = "Saved to browser preview") {
+      catalog.updatedAt = new Date().toISOString();
+      localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(catalog));
+      document.getElementById("draft-badge").hidden = false;
+      updateKpis();
+      showToast(notice);
+    }
+
+    function updateKpis() {
+      const media = catalog.media || [];
+      const projects = catalog.projects || [];
+      const tags = new Set();
+      media.forEach(m => (m.tags || []).forEach(t => tags.add(t)));
+      projects.forEach(p => (p.tags || []).forEach(t => tags.add(t)));
+      document.getElementById("kpi-media-count").textContent = String(media.length).padStart(2, "0");
+      document.getElementById("kpi-project-count").textContent = String(projects.length).padStart(2, "0");
+      document.getElementById("kpi-tag-count").textContent = String(tags.size);
+      document.getElementById("kpi-slot-count").textContent = String(Object.keys(catalog.slots || {}).length);
+    }
+
+    function renderTagCloud() {
+      const counts = {};
+      (catalog.media || []).forEach(m => {
+        (m.tags || []).forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+      });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const cloud = document.getElementById("tag-cloud");
+      cloud.innerHTML = [
+        `<button type="button" data-cloud-tag="" class="px-2.5 py-1 text-[11px] font-mono-code uppercase border ${!activeTag ? 'bg-[#173a2d] text-white border-[#173a2d]' : 'bg-[#fbfaf6] border-[#dcdad0] hover:border-[#173a2d]'}">All Tags</button>`,
+        ...sorted.slice(0, 24).map(([tag, cnt]) => {
+          const active = activeTag && activeTag.toLowerCase() === tag.toLowerCase();
+          return `<button type="button" data-cloud-tag="${tag}" class="px-2.5 py-1 text-[11px] font-mono-code uppercase border ${active ? 'bg-[#173a2d] text-white border-[#173a2d]' : 'bg-[#fbfaf6] border-[#dcdad0] hover:border-[#173a2d]'}">${tag} <span class="opacity-65">(${cnt})</span></button>`;
+        })
+      ].join("");
+
+      cloud.querySelectorAll("[data-cloud-tag]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-cloud-tag");
+          activeTag = val || null;
+          renderTagCloud();
+          renderMediaGrid();
+        });
+      });
+    }
+
+    function renderMediaGrid() {
+      const q = document.getElementById("media-search").value.trim().toLowerCase();
+      const cat = document.getElementById("media-cat-filter").value;
+      const typ = document.getElementById("media-type-filter").value;
+      const projects = catalog.projects || [];
+
+      const filtered = (catalog.media || []).filter(m => {
+        if (cat !== "all" && m.category !== cat) return false;
+        if (typ !== "all" && m.assetType !== typ) return false;
+        if (activeTag && !(m.tags || []).some(t => t.toLowerCase() === activeTag.toLowerCase())) return false;
+        if (q) {
+          const hay = [m.id, m.title, m.driveFile, m.caption, m.placement, ...(m.tags || [])].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("media-result-count").textContent = `Showing ${filtered.length} of ${(catalog.media || []).length} assets`;
+
+      const grid = document.getElementById("cms-media-grid");
+      grid.innerHTML = filtered.map(m => {
+        const projOpts = [
+          `<option value="">— Unassigned —</option>`,
+          ...projects.map(p => `<option value="${p.id}" ${m.projectRef === p.id ? "selected" : ""}>${p.id} · ${p.title}</option>`)
+        ].join("");
+        const tagsHtml = (m.tags || []).map((t, idx) => `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-[#eae8dc] text-[#1d2921] font-mono-code text-[10px] uppercase">
+            ${t}
+            <button type="button" data-remove-tag="${m.id}:${idx}" class="text-[#6e3b26] hover:font-bold" aria-label="Remove tag ${t}">×</button>
+          </span>
+        `).join("");
+
+        return `
+          <article id="${m.id}" class="bg-[#fbfaf6] border border-[#dcdad0] flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/9] bg-[#e5e3d7] overflow-hidden border-b border-[#dcdad0]">
+                <img src="${relPath(m.src)}" alt="${m.title}" loading="lazy" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#173a2d]/90 text-white font-mono-code text-[10px] uppercase">${m.id} · ${m.assetType}</span>
+                ${m.cropSrc ? `<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-white/90 text-[#173a2d] font-mono-code text-[10px] uppercase border border-[#173a2d]">+ Clean Crop Ready</span>` : ""}
+              </div>
+              <div class="p-4 flex flex-col gap-3">
+                <div>
+                  <span class="block font-mono-code text-[10px] uppercase text-[#667066] truncate" title="${m.driveFile}">Drive: ${m.driveFile}</span>
+                  <input type="text" data-edit-title="${m.id}" value="${m.title.replace(/"/g, '&quot;')}" class="mt-1 w-full text-sm font-semibold bg-white border-[#dcdad0] focus:border-[#173a2d] focus:ring-[#173a2d]">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="flex flex-col gap-1 text-[10px] font-mono-code uppercase text-[#5c655c]">
+                    <span>Discipline</span>
+                    <select data-edit-cat="${m.id}" class="text-xs bg-white border-[#dcdad0]">
+                      <option value="architecture" ${m.category === "architecture" ? "selected" : ""}>Architecture</option>
+                      <option value="bamboo" ${m.category === "bamboo" ? "selected" : ""}>Bamboo</option>
+                      <option value="land" ${m.category === "land" ? "selected" : ""}>Land &amp; Ecology</option>
+                      <option value="materials" ${m.category === "materials" ? "selected" : ""}>Materials &amp; Craft</option>
+                      <option value="research" ${m.category === "research" ? "selected" : ""}>Research &amp; OS</option>
+                    </select>
+                  </label>
+                  <label class="flex flex-col gap-1 text-[10px] font-mono-code uppercase text-[#5c655c]">
+                    <span>Linked Project</span>
+                    <select data-edit-proj="${m.id}" class="text-xs bg-white border-[#dcdad0]">${projOpts}</select>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-1 text-[10px] font-mono-code uppercase text-[#5c655c]">
+                  <span>Caption</span>
+                  <textarea rows="2" data-edit-caption="${m.id}" class="text-xs font-sans bg-white border-[#dcdad0]">${m.caption || ""}</textarea>
+                </label>
+
+                <div>
+                  <span class="block font-mono-code text-[10px] uppercase text-[#5c655c] mb-1.5">Tags</span>
+                  <div class="flex flex-wrap gap-1.5 mb-2">${tagsHtml}</div>
+                  <div class="flex gap-1.5">
+                    <input type="text" data-new-tag-input="${m.id}" placeholder="Add tag (e.g. MAT-001, Plinth)..." class="flex-1 text-xs bg-white border-[#dcdad0]">
+                    <button type="button" data-add-tag-btn="${m.id}" class="px-3 py-1 text-xs font-mono-code uppercase bg-[#173a2d] text-white">+ Tag</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-4 py-2.5 bg-[#f2f0e6] border-t border-[#dcdad0] flex items-center justify-between gap-2">
+              <span class="font-mono-code text-[10px] uppercase text-[#5c655c]">${m.placement}</span>
+              ${m.projectRef ? `<button type="button" data-set-cover="${m.id}" class="font-mono-code text-[10px] uppercase text-[#173a2d] underline hover:font-semibold">Set as ${m.projectRef} Cover</button>` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Bind Media Edits
+      grid.querySelectorAll("[data-edit-title]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const item = catalog.media.find(x => x.id === inp.dataset.editTitle);
+          if (item) { item.title = inp.value.trim(); saveDraft(`Updated ${item.id} title`); }
+        });
+      });
+      grid.querySelectorAll("[data-edit-cat]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const item = catalog.media.find(x => x.id === sel.dataset.editCat);
+          if (item) { item.category = sel.value; saveDraft(`Updated ${item.id} discipline`); }
+        });
+      });
+      grid.querySelectorAll("[data-edit-proj]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const item = catalog.media.find(x => x.id === sel.dataset.editProj);
+          if (item) {
+            item.projectRef = sel.value;
+            saveDraft(`Linked ${item.id} -> ${sel.value || "Unassigned"}`);
+            renderMediaGrid();
+          }
+        });
+      });
+      grid.querySelectorAll("[data-edit-caption]").forEach(ta => {
+        ta.addEventListener("change", () => {
+          const item = catalog.media.find(x => x.id === ta.dataset.editCaption);
+          if (item) { item.caption = ta.value.trim(); saveDraft(`Updated ${item.id} caption`); }
+        });
+      });
+      grid.querySelectorAll("[data-remove-tag]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [id, idx] = btn.dataset.removeTag.split(":");
+          const item = catalog.media.find(x => x.id === id);
+          if (item) {
+            item.tags.splice(Number(idx), 1);
+            saveDraft(`Removed tag from ${id}`);
+            renderTagCloud();
+            renderMediaGrid();
+          }
+        });
+      });
+      grid.querySelectorAll("[data-add-tag-btn]").forEach(btn => {
+        const id = btn.dataset.addTagBtn;
+        const inp = grid.querySelector(`[data-new-tag-input="${id}"]`);
+        const add = () => {
+          const val = inp.value.trim();
+          if (!val) return;
+          const item = catalog.media.find(x => x.id === id);
+          if (item) {
+            item.tags = item.tags || [];
+            if (!item.tags.includes(val)) item.tags.push(val);
+            inp.value = "";
+            saveDraft(`Added tag "${val}" to ${id}`);
+            renderTagCloud();
+            renderMediaGrid();
+          }
+        };
+        btn.addEventListener("click", add);
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+      });
+      grid.querySelectorAll("[data-set-cover]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const m = catalog.media.find(x => x.id === btn.dataset.setCover);
+          const proj = (catalog.projects || []).find(p => p.id === m.projectRef);
+          if (m && proj) {
+            const bestImg = m.cropSrc || m.src;
+            proj.image = bestImg;
+            proj.gallery = [bestImg, ...(proj.gallery || []).filter(g => g !== bestImg)];
+            saveDraft(`Set ${m.id} as cover for ${proj.id}`);
+            renderProjectsTab();
+          }
+        });
+      });
+    }
+
+    function renderProjectsTab() {
+      const choices = allImageChoices();
+      const container = document.getElementById("cms-projects-list");
+      container.innerHTML = (catalog.projects || []).map(p => {
+        const imgOptions = choices.map(c =>
+          `<option value="${c.val}" ${p.image === c.val ? "selected" : ""}>${c.label}</option>`
+        ).join("");
+        return `
+          <article class="bg-[#fbfaf6] border border-[#dcdad0] p-5 flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+              <div class="sm:col-span-5 aspect-[4/3] bg-[#e5e3d7] overflow-hidden border border-[#dcdad0]">
+                <img src="${relPath(p.image)}" alt="${p.title}" class="w-full h-full object-cover">
+              </div>
+              <div class="sm:col-span-7 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono-code text-xs uppercase font-semibold text-[#173a2d]">${p.id}</span>
+                  <input type="text" data-proj-status="${p.id}" value="${p.status}" class="w-40 text-xs font-mono-code uppercase bg-white border-[#dcdad0]">
+                </div>
+                <input type="text" data-proj-title="${p.id}" value="${p.title.replace(/"/g, '&quot;')}" class="text-base font-semibold bg-white border-[#dcdad0]">
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="text" data-proj-loc="${p.id}" value="${p.location.replace(/"/g, '&quot;')}" class="text-xs bg-white border-[#dcdad0]" placeholder="Location">
+                  <select data-proj-cat="${p.id}" class="text-xs font-mono-code uppercase bg-white border-[#dcdad0]">
+                    <option value="architecture" ${p.category === "architecture" ? "selected" : ""}>Architecture</option>
+                    <option value="bamboo" ${p.category === "bamboo" ? "selected" : ""}>Bamboo</option>
+                    <option value="land" ${p.category === "land" ? "selected" : ""}>Land &amp; Ecology</option>
+                    <option value="materials" ${p.category === "materials" ? "selected" : ""}>Materials &amp; Craft</option>
+                    <option value="research" ${p.category === "research" ? "selected" : ""}>Research</option>
+                  </select>
+                </div>
+                <label class="flex flex-col gap-1 text-[10px] font-mono-code uppercase text-[#5c655c]">
+                  <span>Cover Image (from Drive Library)</span>
+                  <select data-proj-img="${p.id}" class="text-xs bg-white border-[#dcdad0]">${imgOptions}</select>
+                </label>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-1 text-[10px] font-mono-code uppercase text-[#5c655c]">
+              <span>Case Study Lead Summary</span>
+              <textarea rows="2" data-proj-story="${p.id}" class="text-xs font-sans bg-white border-[#dcdad0]">${p.story}</textarea>
+            </label>
+
+            <label class="flex flex-col gap-1 text-[10px] font-mono-code uppercase text-[#5c655c]">
+              <span>Comma-Separated Tags</span>
+              <input type="text" data-proj-tags="${p.id}" value="${(p.tags || []).join(', ')}" class="text-xs font-mono-code bg-white border-[#dcdad0]">
+            </label>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-proj-title]").forEach(el => el.addEventListener("change", () => {
+        const p = catalog.projects.find(x => x.id === el.dataset.projTitle);
+        if (p) { p.title = el.value.trim(); saveDraft(`Updated ${p.id} title`); }
+      }));
+      container.querySelectorAll("[data-proj-status]").forEach(el => el.addEventListener("change", () => {
+        const p = catalog.projects.find(x => x.id === el.dataset.projStatus);
+        if (p) { p.status = el.value.trim(); saveDraft(`Updated ${p.id} status`); }
+      }));
+      container.querySelectorAll("[data-proj-loc]").forEach(el => el.addEventListener("change", () => {
+        const p = catalog.projects.find(x => x.id === el.dataset.projLoc);
+        if (p) { p.location = el.value.trim(); saveDraft(`Updated ${p.id} location`); }
+      }));
+      container.querySelectorAll("[data-proj-cat]").forEach(el => el.addEventListener("change", () => {
+        const p = catalog.projects.find(x => x.id === el.dataset.projCat);
+        if (p) { p.category = el.value; saveDraft(`Updated ${p.id} category`); }
+      }));
+      container.querySelectorAll("[data-proj-img]").forEach(el => el.addEventListener("change", () => {
+        const p = catalog.projects.find(x => x.id === el.dataset.projImg);
+        if (p) {
+          p.image = el.value;
+          p.gallery = [el.value, ...(p.gallery || []).filter(g => g !== el.value)];
+          saveDraft(`Updated ${p.id} cover image`);
+          renderProjectsTab();
+        }
+      }));
+      container.querySelectorAll("[data-proj-story]").forEach(el => el.addEventListener("change", () => {
+        const p = catalog.projects.find(x => x.id === el.dataset.projStory);
+        if (p) { p.story = el.value.trim(); saveDraft(`Updated ${p.id} summary`); }
+      }));
+      container.querySelectorAll("[data-proj-tags]").forEach(el => el.addEventListener("change", () => {
+        const p = catalog.projects.find(x => x.id === el.dataset.projTags);
+        if (p) {
+          p.tags = el.value.split(",").map(s => s.trim()).filter(Boolean);
+          saveDraft(`Updated ${p.id} tags`);
+        }
+      }));
+    }
+
+    const SLOT_LABELS = {
+      "landing.hero": "Landing Page · Cinematic Hero Background",
+      "landing.build.land": "Landing Page · Philosophy Watershed Visual",
+      "landing.build.masterplan": "Landing Page · 01 / Plan (Land & Ecology)",
+      "landing.build.architecture": "Landing Page · 02 / Design (Architecture & Engineering)",
+      "landing.build.execution": "Landing Page · 03 / Build (Execution & Craft)",
+      "workspace.hero": "Workspace · Hero Banner Background",
+      "workspace.sidePromo": "Workspace · Sidebar Feature Thumbnail",
+      "workspace.universe.places": "Workspace Universe · Places Tile",
+      "workspace.universe.projects": "Workspace Universe · Projects Tile",
+      "workspace.universe.materials": "Workspace Universe · Materials Tile",
+      "workspace.universe.products": "Workspace Universe · Products Tile",
+      "workspace.universe.people": "Workspace Universe · People Tile",
+      "workspace.universe.knowledge": "Workspace Universe · Knowledge Tile"
+    };
+
+    function renderSlotsTab() {
+      const choices = allImageChoices();
+      const slots = catalog.slots || {};
+      const grid = document.getElementById("cms-slots-grid");
+      grid.innerHTML = Object.entries(SLOT_LABELS).map(([key, label]) => {
+        const cur = slots[key] || "";
+        const opts = choices.map(c =>
+          `<option value="${c.val}" ${cur === c.val ? "selected" : ""}>${c.label}</option>`
+        ).join("");
+        return `
+          <article class="bg-[#fbfaf6] border border-[#dcdad0] p-4 flex flex-col gap-3">
+            <div class="aspect-[16/9] bg-[#e5e3d7] overflow-hidden border border-[#dcdad0]">
+              <img src="${relPath(cur)}" alt="${label}" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <span class="block font-mono-code text-[10px] uppercase text-[#667066]">${key}</span>
+              <strong class="text-sm text-[#173a2d]">${label}</strong>
+            </div>
+            <select data-slot-key="${key}" class="text-xs bg-white border-[#dcdad0]">${opts}</select>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-slot-key]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const k = sel.dataset.slotKey;
+          catalog.slots[k] = sel.value;
+          saveDraft(`Updated slot ${k}`);
+          renderSlotsTab();
+        });
+      });
+    }
+
+    // Tab switching
+    document.querySelectorAll("[data-cms-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.cmsTab;
+        document.querySelectorAll("[data-cms-tab]").forEach(b => {
+          const on = b === btn;
+          b.setAttribute("aria-selected", String(on));
+          b.className = on
+            ? "cms-tab px-4 py-2 text-xs font-mono-code uppercase bg-[#173a2d] text-white border border-[#173a2d]"
+            : "cms-tab px-4 py-2 text-xs font-mono-code uppercase bg-[#fbfaf6] text-[#1d2921] border border-[#dcdad0] hover:border-[#173a2d]";
+        });
+        document.getElementById("tab-media").hidden = target !== "media";
+        document.getElementById("tab-projects").hidden = target !== "projects";
+        document.getElementById("tab-slots").hidden = target !== "slots";
+      });
+    });
+
+    // Search & filter listeners
+    ["media-search", "media-cat-filter", "media-type-filter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderMediaGrid);
+      document.getElementById(id).addEventListener("change", renderMediaGrid);
+    });
+
+    // Reset draft
+    document.getElementById("btn-reset-draft").addEventListener("click", () => {
+      localStorage.removeItem(CMS_STORAGE_KEY);
+      catalog = JSON.parse(JSON.stringify(liveCatalog));
+      document.getElementById("draft-badge").hidden = true;
+      updateKpis();
+      renderTagCloud();
+      renderMediaGrid();
+      renderProjectsTab();
+      renderSlotsTab();
+      showToast("Reset to published live catalog");
+    });
+
+    // Download cms.json
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(catalog, null, 2) + "\n"], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "cms.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Downloaded cms.json");
+    });
+
+    // GitHub Direct Publish Modal
+    const pubDialog = document.getElementById("publish-dialog");
+    document.getElementById("btn-open-publish").addEventListener("click", () => pubDialog.showModal());
+    document.getElementById("close-publish-btn").addEventListener("click", () => pubDialog.close());
+    document.getElementById("cancel-publish-btn").addEventListener("click", () => pubDialog.close());
+
+    document.getElementById("publish-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const repo = document.getElementById("gh-repo").value.trim();
+      const message = document.getElementById("gh-msg").value.trim();
+      const token = document.getElementById("gh-token").value.trim();
+      const statusBox = document.getElementById("publish-status");
+      statusBox.hidden = false;
+      statusBox.textContent = "Committing data/cms.json to GitHub...";
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/data/cms.json`;
+        const getRes = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+        if (!getRes.ok) throw new Error(`GitHub lookup failed (${getRes.status})`);
+        const curFile = await getRes.json();
+
+        const jsonBytes = new TextEncoder().encode(JSON.stringify(catalog, null, 2) + "\n");
+        let binary = "";
+        jsonBytes.forEach(b => { binary += String.fromCharCode(b); });
+        const contentB64 = btoa(binary);
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ message, content: contentB64, sha: curFile.sha, branch: "main" })
+        });
+        if (!putRes.ok) {
+          const errTxt = await putRes.text();
+          throw new Error(`Commit failed (${putRes.status}): ${errTxt.slice(0, 140)}`);
+        }
+        const resData = await putRes.json();
+        liveCatalog = JSON.parse(JSON.stringify(catalog));
+        localStorage.removeItem(CMS_STORAGE_KEY);
+        document.getElementById("draft-badge").hidden = true;
+        statusBox.innerHTML = `Published commit <code>${resData.commit.sha.slice(0, 7)}</code>! GitHub Pages will rebuild <code>thegreenplanner.in</code> in ~30 seconds.`;
+        showToast("Published live to GitHub Pages!");
+      } catch (err) {
+        statusBox.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    async function boot() {
+      const res = await fetch("../data/cms.json", { cache: "no-cache" });
+      liveCatalog = await res.json();
+      const saved = localStorage.getItem(CMS_STORAGE_KEY);
+      if (saved) {
+        catalog = JSON.parse(saved);
+        document.getElementById("draft-badge").hidden = false;
+      } else {
+        catalog = JSON.parse(JSON.stringify(liveCatalog));
+      }
+      updateKpis();
+      renderTagCloud();
+      renderMediaGrid();
+      renderProjectsTab();
+      renderSlotsTab();
+
+      if (location.hash) {
+        const el = document.getElementById(location.hash.slice(1));
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+      }
+    }
+    boot();
+  </script>
+</body>
+</html>

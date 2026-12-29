@@ -78,7 +78,7 @@
     .dash-hero {
       position: relative; display: flex; min-height: 337px; flex-direction: column; justify-content: flex-end;
       overflow: hidden; padding: 32px 30px 19px; color: white;
-      background: #354d3d url("https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=86") center 48% / cover no-repeat;
+      background: #354d3d url("../assets/crops/atmavan-pool-pavilion.jpg") center 48% / cover no-repeat;
     }
     .dash-hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,34,26,.76), rgba(17,34,26,.16) 80%), linear-gradient(0deg, rgba(17,34,26,.5), transparent 60%); content: ""; }
     .dash-hero > * { position: relative; z-index: 1; }
@@ -202,7 +202,8 @@
       <a href="../" class="nav-tab"><span class="symbol">●</span> Green</a>
       <a href="#dashboard" aria-current="page"><span class="symbol">⬡</span> Planner</a>
       <a href="../#plan"><span class="symbol">△</span> Build</a>
-      <a href="../#contact"><span class="symbol">→</span> Ship</a>
+      <a href="#ship"><span class="symbol">→</span> Ship</a>
+      <a href="../cms/"><span class="symbol">▤</span> CMS</a>
     </nav>
     <div class="top-actions">
       <a href="../#projects" aria-label="Search projects">⌕</a>
@@ -211,7 +212,7 @@
       <span class="user-name">Guest<br><small>Preview access</small></span>
     </div>
   </header>
-  <div class="preview-flag"><strong>Prototype view</strong><span>Sample interface only · no live project, user or carbon data is connected.</span></div>
+  <div class="preview-flag"><strong>Green OS Workspace</strong><span>Synced with 25 tagged Drive assets &amp; 8 portfolio records · <a href="../cms/" style="text-decoration:underline;font-weight:600">Open Media &amp; Tag CMS ↗</a></span></div>
 
   <div class="dashboard" id="dashboard">
     <nav class="sidebar" aria-label="Workspace sections">
@@ -228,7 +229,8 @@
       <a class="side-link" href="#assistant"><span class="side-icon">✣</span>AI Assistant</a>
       <a class="side-link" href="#places"><span class="side-icon">⌖</span>Maps & Land</a>
       <a class="side-link" href="#people"><span class="side-icon">♧</span>Community</a>
-      <div class="side-promo"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=400&q=75" alt="" loading="lazy"><p>A greener built future.</p></div>
+      <a class="side-link" href="../cms/"><span class="side-icon">⚙</span>Media CMS</a>
+      <div class="side-promo"><img data-cms-slot="workspace.sidePromo" src="../assets/crops/rashtrapati-viewing-deck.jpg" alt="Rashtrapati Udyan bamboo viewing deck" loading="lazy"><p>A greener built future.</p></div>
     </nav>
 
     <main class="main-column">
@@ -252,31 +254,41 @@
       </section>
 
       <section class="metric-row" aria-label="Prototype indicators">
-        <div class="metric"><span class="metric-icon">⬡</span><span><strong>10</strong><small>Portfolio records</small></span></div>
-        <div class="metric"><span class="metric-icon">≋</span><span><strong>04</strong><small>Design stages</small></span></div>
-        <div class="metric"><span class="metric-icon">♙</span><span><strong>01</strong><small>Prototype workspace</small></span></div>
-        <div class="metric"><span class="metric-icon">◌</span><span><strong>—</strong><small>Verified impact data</small></span></div>
+        <div class="metric"><span class="metric-icon">⬡</span><span><strong id="ws-metric-projects">08</strong><small>Portfolio records</small></span></div>
+        <div class="metric"><span class="metric-icon">≋</span><span><strong>06</strong><small>Ecological stages</small></span></div>
+        <div class="metric"><span class="metric-icon">♙</span><span><strong id="ws-metric-media">25</strong><small>Tagged Drive assets</small></span></div>
+        <div class="metric"><span class="metric-icon">◌</span><span><strong>MAT-001</strong><small>Ontology tagged</small></span></div>
       </section>
 
       <section class="dashboard-section" id="places">
         <div class="section-heading"><h2>Explore the Green Universe</h2><p>Places, people, materials, products and ideas</p></div>
         <div class="universe-grid">
-          <a class="universe-card" href="#places"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=420&q=75" alt="Forest canopy" loading="lazy"><div><strong>Places</strong><small>Land, cities and ecosystems</small></div></a>
-          <a class="universe-card" href="#projects"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=420&q=75" alt="Contemporary architecture" loading="lazy"><div><strong>Projects</strong><small>Ideas into real places</small></div></a>
-          <a class="universe-card" id="materials" href="../#people"><img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=420&q=75" alt="Leaves and natural textures" loading="lazy"><div><strong>Materials</strong><small>What places are made from</small></div></a>
-          <a class="universe-card" id="products" href="../#people"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=420&q=75" alt="Natural interior materials" loading="lazy"><div><strong>Products</strong><small>Materials into things</small></div></a>
-          <a class="universe-card" id="people" href="index.html#people"><img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=420&q=75" alt="People collaborating" loading="lazy"><div><strong>People</strong><small>The people who make it happen</small></div></a>
-          <a class="universe-card" id="knowledge" href="../#people"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=420&q=75" alt="Notebook for research and ideas" loading="lazy"><div><strong>Knowledge</strong><small>Research, methods and lessons</small></div></a>
+          <a class="universe-card" href="#places"><img data-cms-slot="workspace.universe.places" src="../assets/images/kudremukh_forest.jpg" alt="Western Ghats forest watershed" loading="lazy"><div><strong>Places</strong><small>Land, watersheds &amp; ecosystems</small></div></a>
+          <a class="universe-card" href="#projects"><img data-cms-slot="workspace.universe.projects" src="../assets/crops/atmavan-pool-pavilion.jpg" alt="Atma-Van bamboo canopy pavilion" loading="lazy"><div><strong>Projects</strong><small>8 tagged ecological builds</small></div></a>
+          <a class="universe-card" id="materials" href="#ship"><img data-cms-slot="workspace.universe.materials" src="../assets/crops/material-balcooa-poles.jpg" alt="Treated Balcooa structural bamboo poles" loading="lazy"><div><strong>Materials</strong><small>Balcooa, CSEB, thatch &amp; lime</small></div></a>
+          <a class="universe-card" id="products" href="#ship"><img data-cms-slot="workspace.universe.products" src="../assets/crops/product-bamboo-lounge-chair.jpg" alt="Crafted bamboo lounge furniture" loading="lazy"><div><strong>Products</strong><small>Prefab trusses &amp; furniture</small></div></a>
+          <a class="universe-card" id="people" href="../#people"><img data-cms-slot="workspace.universe.people" src="../assets/crops/people-bamboo-studio-team.jpg" alt="Architects and bamboo engineers collaborating" loading="lazy"><div><strong>People</strong><small>Teams, fellows &amp; task force</small></div></a>
+          <a class="universe-card" id="knowledge" href="../#archive"><img data-cms-slot="workspace.universe.knowledge" src="../assets/crops/bamboo-steel-hub-node.jpg" alt="Engineered steel hub bamboo node" loading="lazy"><div><strong>Knowledge</strong><small>ISO 22156, IFC4 &amp; LCA specs</small></div></a>
         </div>
       </section>
 
       <section class="dashboard-section" id="projects">
-        <div class="section-heading"><h2>Featured portfolio projects</h2><p>Managed register · stages require verification</p><a href="../#projects">View all ↗</a></div>
-        <div class="featured-grid">
-          <a class="featured-card" href="../#projects"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=500&q=78" alt="Landscape and bamboo placeholder" loading="lazy"><span class="featured-copy"><strong>Drishya — Viewing Deck</strong><small>Harmony Park · Landscape</small><span class="tag-row"><span class="tag">Design visual</span><span class="tag">Bamboo</span></span></span></a>
-          <a class="featured-card" href="../#projects"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=500&q=78" alt="Bamboo shelter placeholder" loading="lazy"><span class="featured-copy"><strong>Camel Shelter Pavilion</strong><small>Dharampur · Gujarat</small><span class="tag-row"><span class="tag">Structure</span><span class="tag">Materials</span></span></span></a>
-          <a class="featured-card" href="../#projects"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=500&q=78" alt="Eco-village land placeholder" loading="lazy"><span class="featured-copy"><strong>Panchvati Eco Farms</strong><small>Faridabad · Haryana</small><span class="tag-row"><span class="tag">Ecology</span><span class="tag">Community</span></span></span></a>
-          <a class="featured-card" href="../#projects"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=500&q=78" alt="Eco resort placeholder" loading="lazy"><span class="featured-copy"><strong>Atmavan — Tuem Resort</strong><small>Pernem · Goa</small><span class="tag-row"><span class="tag">Hospitality</span><span class="tag">Eco resort</span></span></span></a>
+        <div class="section-heading"><h2>Featured portfolio projects</h2><p>CMS-managed register · synced with Drive tags</p><a href="../#projects">View all 8 ↗</a></div>
+        <div class="featured-grid" id="ws-featured-grid">
+          <a class="featured-card" href="../#projects"><img src="../assets/crops/rashtrapati-viewing-deck.jpg" alt="Rashtrapati Udyan bamboo viewing deck" loading="lazy"><span class="featured-copy"><strong>Rashtrapati Udyan Pavilions</strong><small>Dehradun · Park 2 Sanctuary</small><span class="tag-row"><span class="tag">Viewing Deck</span><span class="tag">MAT-001</span><span class="tag">CMP-008</span></span></span></a>
+          <a class="featured-card" href="../#projects"><img src="../assets/boards/board-15-sunlit-bamboo-pavilion.jpg" alt="DUNES Camel Shelter Pavilion in Dharampur" loading="lazy"><span class="featured-copy"><strong>DUNES — Camel Shelter</strong><small>Dharampur · Gujarat</small><span class="tag-row"><span class="tag">8000 sq.ft</span><span class="tag">Gridshell</span><span class="tag">CMP-003</span></span></span></a>
+          <a class="featured-card" href="../#projects"><img src="../assets/images/panchvati_farms.jpg" alt="Panchvati Eco Farms masterplan" loading="lazy"><span class="featured-copy"><strong>Panchvati Eco Farms</strong><small>Faridabad · Haryana</small><span class="tag-row"><span class="tag">Permaculture</span><span class="tag">CSEB Earth</span><span class="tag">SIT-207</span></span></span></a>
+          <a class="featured-card" href="../#projects"><img src="../assets/crops/atmavan-pool-pavilion.jpg" alt="Atma-Van wellness retreat in Tuem, Goa" loading="lazy"><span class="featured-copy"><strong>Atma-Van Wellness Retreat</strong><small>Tuem · Pernem, Goa</small><span class="tag-row"><span class="tag">Hospitality</span><span class="tag">Bamboo Canopy</span><span class="tag">CMP-004</span></span></span></a>
+        </div>
+      </section>
+
+      <section class="dashboard-section" id="ship">
+        <div class="section-heading"><h2>Green OS Platform &amp; Supply Chain Screens</h2><p>Tagged platform boards from Green Website Drive folder</p><a href="../cms/">Manage in CMS ↗</a></div>
+        <div class="featured-grid" id="ws-platform-grid">
+          <a class="featured-card" href="../#archive"><img src="../assets/boards/ui-07-planner-project-atmavan.jpg" alt="GREEN PLANNER Site & Brief Workspace" loading="lazy"><span class="featured-copy"><strong>PLANNER · Site &amp; Brief</strong><small>Atma-Van 2.4 ha GIS Parcel</small><span class="tag-row"><span class="tag">PLANNER</span><span class="tag">GIS Parcel</span></span></span></a>
+          <a class="featured-card" href="../#archive"><img src="../assets/boards/ui-06-build-3d-bim-atmavan.jpg" alt="GREEN BUILD 3D BIM & IFC Realisation" loading="lazy"><span class="featured-copy"><strong>BUILD · 3D BIM &amp; IFC4</strong><small>Design to Realisation</small><span class="tag-row"><span class="tag">OpenBIM IFC4</span><span class="tag">BOQ</span></span></span></a>
+          <a class="featured-card" href="../#archive"><img src="../assets/boards/ui-05-ship-material-marketplace.jpg" alt="GREEN SHIP Material & Product Marketplace" loading="lazy"><span class="featured-copy"><strong>SHIP · Material Exchange</strong><small>Balcooa Poles, Weave &amp; Thatch</small><span class="tag-row"><span class="tag">Marketplace</span><span class="tag">RFQ</span></span></span></a>
+          <a class="featured-card" href="../#archive"><img src="../assets/boards/ui-02-green-teams-network.jpg" alt="GREEN Teams Specialist Directory" loading="lazy"><span class="featured-copy"><strong>TEAMS · Specialist Network</strong><small>120+ Engineers &amp; Fellows</small><span class="tag-row"><span class="tag">People</span><span class="tag">Task Force</span></span></span></a>
         </div>
       </section>
     </main>
@@ -298,19 +310,20 @@
         <p class="data-note">Impact breakdown will appear when project quantities, boundaries and verified factors are available.</p>
       </section>
       <section class="panel project-list-panel">
-        <div class="panel-heading"><h2>Project directions</h2><a href="../#projects">View all →</a></div>
-        <div class="project-list">
-          <a class="project-row" href="../#projects"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=150&q=65" alt="" loading="lazy"><span><strong>Drishya — Viewing Deck</strong><small>Harmony Park · TG-PRJ-001</small></span><span class="status">Visual</span></a>
-          <a class="project-row" href="../#projects"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=150&q=65" alt="" loading="lazy"><span><strong>Panchvati Eco Farms</strong><small>Faridabad · TG-PRJ-006</small></span><span class="status">Masterplan</span></a>
-          <a class="project-row" href="../#projects"><img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=150&q=65" alt="" loading="lazy"><span><strong>Camel Shelter</strong><small>Gujarat · TG-PRJ-002</small></span><span class="status">Verify</span></a>
+        <div class="panel-heading"><h2>Active Register</h2><a href="../#projects">View all →</a></div>
+        <div class="project-list" id="ws-active-register">
+          <a class="project-row" href="../#projects"><img src="../assets/boards/board-10-golden-hour-eco-gate.jpg" alt="Vedic Farm Bamboo Eco-Gate" loading="lazy"><span><strong>Vedic Farm Eco-Gate</strong><small>NCR · GW-PORT-004</small></span><span class="status">Concept</span></a>
+          <a class="project-row" href="../#projects"><img src="../assets/images/green_learning.jpg" alt="Green Learning Pavilion" loading="lazy"><span><strong>Green Learning Hall</strong><small>Manav Rachna · GW-PORT-006</small></span><span class="status">Progress</span></a>
+          <a class="project-row" href="../#projects"><img src="../assets/crops/bamboo-geodesic-spaceframe.jpg" alt="Geodesic Bamboo Spaceframe" loading="lazy"><span><strong>Geodesic Spaceframe</strong><small>Green Making · GW-PORT-007</small></span><span class="status">Built</span></a>
+          <a class="project-row" href="../#projects"><img src="../assets/crops/lakeside-bamboo-shell-pavilion.jpg" alt="Waterside Bamboo Shell" loading="lazy"><span><strong>Waterside Shell R&amp;D</strong><small>SIT-209 · GW-PORT-008</small></span><span class="status">Research</span></a>
         </div>
-        <p class="data-note">These are portfolio references, not verified active projects.</p>
+        <p class="data-note">Managed directly from <code>data/cms.json</code> &amp; <a href="../cms/" style="text-decoration:underline">Media CMS</a>.</p>
       </section>
       <section class="panel" id="updates">
-        <div class="panel-heading"><h2>Knowledge paths</h2><a href="../#people">View all →</a></div>
-        <a class="insight" href="../#people"><img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=150&q=65" alt="" loading="lazy"><span><strong>Bamboo building codes & standards</strong><small>Editorial topic · draft</small></span></a>
-        <a class="insight" href="../#people"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=150&q=65" alt="" loading="lazy"><span><strong>Carbon accounting for projects</strong><small>Research topic · draft</small></span></a>
-        <a class="insight" href="../#people"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=150&q=65" alt="" loading="lazy"><span><strong>Ecological planning & place</strong><small>Learning topic · draft</small></span></a>
+        <div class="panel-heading"><h2>Editorial Boards</h2><a href="../#archive">Archive →</a></div>
+        <a class="insight" href="../#archive"><img src="../assets/boards/board-08-engineering-greener-tomorrow.jpg" alt="Engineering a Greener Tomorrow" loading="lazy"><span><strong>ISO 22156 &amp; Bamboo Structural Codes</strong><small>MED-008 · Engineering board</small></span></a>
+        <a class="insight" href="../#archive"><img src="../assets/boards/ui-04-green-universe-dashboard.jpg" alt="Carbon accounting dashboard" loading="lazy"><span><strong>A1–A3 Embodied Carbon &amp; CRED</strong><small>MED-021 · Green OS Carbon</small></span></a>
+        <a class="insight" href="../#archive"><img src="../assets/boards/board-04-beauty-in-details.jpg" alt="Bamboo joinery details" loading="lazy"><span><strong>Stone Plinths (+0.60m) &amp; Shingles</strong><small>MED-004 · Craft &amp; Detail</small></span></a>
       </section>
     </aside>
   </div>
@@ -338,6 +351,54 @@
         showPreviewMessage(prompt);
       });
     });
+
+    async function syncWorkspaceFromCms() {
+      const CMS_STORAGE_KEY = "tgp_cms_catalog_v1";
+      let data = null;
+      try {
+        const res = await fetch("../data/cms.json", { cache: "no-cache" });
+        if (res.ok) data = await res.json();
+      } catch (_) {}
+      try {
+        const draft = localStorage.getItem(CMS_STORAGE_KEY);
+        if (draft) data = JSON.parse(draft);
+      } catch (_) {}
+      if (!data) return;
+
+      const rel = (p) => p && !p.startsWith("http") && !p.startsWith("../") ? `../${p}` : p;
+      if (data.slots) {
+        if (data.slots["workspace.hero"]) {
+          const hero = document.querySelector(".dash-hero");
+          if (hero) hero.style.backgroundImage = `url("${rel(data.slots["workspace.hero"])}")`;
+        }
+        document.querySelectorAll("[data-cms-slot]").forEach(img => {
+          const k = img.getAttribute("data-cms-slot");
+          if (data.slots[k]) img.src = rel(data.slots[k]);
+        });
+      }
+      if (data.projects && data.projects.length) {
+        const mp = document.getElementById("ws-metric-projects");
+        if (mp) mp.textContent = String(data.projects.length).padStart(2, "0");
+        const fg = document.getElementById("ws-featured-grid");
+        if (fg) {
+          fg.innerHTML = data.projects.slice(0, 4).map(p => `
+            <a class="featured-card" href="../#projects">
+              <img src="${rel(p.image)}" alt="${p.title}" loading="lazy">
+              <span class="featured-copy">
+                <strong>${p.title}</strong>
+                <small>${p.location}</small>
+                <span class="tag-row">${(p.tags || []).slice(0, 3).map(t => `<span class="tag">${t}</span>`).join("")}</span>
+              </span>
+            </a>
+          `).join("");
+        }
+      }
+      if (data.media && data.media.length) {
+        const mm = document.getElementById("ws-metric-media");
+        if (mm) mm.textContent = String(data.media.length).padStart(2, "0");
+      }
+    }
+    syncWorkspaceFromCms();
   </script>
 </body>
 </html>
