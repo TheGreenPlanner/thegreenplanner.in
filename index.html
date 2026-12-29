@@ -123,10 +123,11 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Crimson+Pro:400,400i,500,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Commissioner:400,500,600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
@@ -140,7 +141,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between gap-6">
       <a href="#home" class="flex items-center gap-3 shrink-0 group">
         <span class="w-9 h-9 rounded-full border border-light-primary flex items-center justify-center text-light-primary group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5C11 5 6 10 5 19c9-1 14-6 14-14Z"/><path d="M5 19c4-5 8-8 14-14"/></svg>
         </span>
         <span class="flex flex-col">
           <span data-design-text-token="title-sm" class="font-title text-title-sm tracking-widest uppercase text-light-on-surface">The Green Planner</span>
@@ -159,12 +160,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">Start</a>
         <a href="workspace/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
           <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Workspace</span>
-          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
         </a>
       </nav>
 
       <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 border border-light-outline-variant text-light-on-surface">
-        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
 
@@ -172,6 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <a href="#projects" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Work</a>
       <a href="#plan" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Plan</a>
       <a href="#build" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Build</a>
+      <a href="workspace/#materials" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Materials</a>
       <a href="#people" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">Ideas</a>
       <a href="#people" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">People</a>
       <a href="#plan" data-design-text-token="label-lg" class="font-label text-label-lg uppercase text-light-on-surface">About</a>
@@ -207,7 +209,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-wrap items-center gap-4 pt-2">
           <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-light-surface text-light-primary border border-light-surface hover:bg-sage hover:border-sage hover:text-light-primary transition-colors duration-state-change">
             <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Explore our work</span>
-            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
           </a>
           <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none border border-light-on-primary/60 text-light-on-primary hover:bg-light-on-primary hover:text-light-primary transition-colors duration-state-change">
             <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start a Green Project</span>
@@ -378,7 +380,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <a href="workspace/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change self-start lg:self-auto shrink-0">
             <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Join the Green Network</span>
-            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
           </a>
         </div>
 
@@ -435,7 +437,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-wrap items-center gap-4 pt-2">
           <a href="mailto:theplanner.green@gmail.com" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
             <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Start a Project</span>
-            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
           </a>
           <a href="workspace/" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-none border border-light-primary text-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
             <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Enter Green Workspace</span>
@@ -469,7 +471,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <p id="story-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>
       </div>
       <button id="close-story-btn" type="button" aria-label="Close project story" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container shrink-0">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
 
@@ -481,10 +483,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
 
     <div class="sticky bottom-0 bg-light-surface border-t border-light-outline-variant px-6 py-4 flex items-center justify-between gap-4">
-      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">GW-PORT-002 · Project Story Template</span>
+      <span id="story-footer-code" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">GW-PORT-002 · 6-Stage Ecological Case Study</span>
       <a href="workspace/" class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
         <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Open in Green Workspace</span>
-        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">north_east</span>
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
       </a>
     </div>
   </dialog>
@@ -652,6 +654,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const p = projects.find(item => item.id === id);
       if (!p) return;
       document.getElementById("story-code").textContent = p.id;
+      document.getElementById("story-footer-code").textContent = `${p.id} · 6-Stage Ecological Case Study`;
       document.getElementById("story-status").textContent = p.status;
       document.getElementById("story-title").textContent = p.title;
       document.getElementById("story-meta").textContent = `${p.type} · ${p.location}`;
